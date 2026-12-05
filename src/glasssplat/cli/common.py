@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 
+from glasssplat.data.mipnerf360 import load_mipnerf360
 from glasssplat.data.nerf_synthetic import SceneData, load_nerf_synthetic
 from glasssplat.data.splits import DATASET_OF, SPLITS, SceneSplits
 from glasssplat.utils.config import load_config
@@ -57,11 +58,13 @@ class Context:
         return self.out / "runs" / decoder / scene / f"m{message}_s{seed}"
 
     def load_scene(self, scene: str) -> SceneData:
-        if DATASET_OF[scene] != "nerf_synthetic":
-            raise NotImplementedError("Mip-NeRF 360 scene reconstruction is not wired up yet")
         if scene not in self._scenes:   # several steps of one command reuse the same scene
-            self._scenes[scene] = load_nerf_synthetic(self.data_root / "nerf_synthetic", scene,
-                                                      size=self.cfg.get("image_size", 256))
+            if DATASET_OF[scene] == "nerf_synthetic":
+                self._scenes[scene] = load_nerf_synthetic(self.data_root / "nerf_synthetic", scene,
+                                                          size=self.cfg.get("image_size", 256))
+            else:
+                self._scenes[scene] = load_mipnerf360(self.data_root / "mipnerf360", scene,
+                                                      downscale=self.cfg.get("mip_downscale", 2))
         return self._scenes[scene]
 
 

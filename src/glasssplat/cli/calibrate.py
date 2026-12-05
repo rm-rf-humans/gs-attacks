@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 from glasssplat.cli.common import base_parser, make_context
-from glasssplat.eval.poses import random_sphere_poses
+from glasssplat.eval.poses import random_eval_poses
 from glasssplat.eval.verify import POOL_SIZES, decode_cameras, null_scores
 from glasssplat.gaussians.model import GaussianModel
 from glasssplat.metrics.detection import binomial_threshold, calibrate_threshold, tpr_at_threshold
@@ -26,7 +26,7 @@ def null_probs_for(ctx, decoder_name: str, scenes: list[str], n_poses: int) -> t
     for i, scene in enumerate(scenes):
         data = ctx.load_scene(scene)
         clean = GaussianModel.load(ctx.clean_path(scene), ctx.device)
-        cams = random_sphere_poses(data.cameras[0], n_poses, data.extent, seed=1000 + i)
+        cams = random_eval_poses(data, n_poses, seed=1000 + i)
         out.append(decode_cameras(clean, cams, dec, ctx.device, data.background))
     return torch.cat(out)
 

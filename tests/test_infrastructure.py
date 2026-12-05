@@ -60,3 +60,46 @@ def test_front_gaussian_gets_gradient_over_saturated_background():
     g = m.params["sh0"].grad
     assert torch.isfinite(g).all()
     assert g[0].abs().sum() > 0, "front Gaussian received no gradient (transmittance underflow)"
+
+
+def test_graphdeco_ply_roundtrip(tmp_path):
+    from glasssplat.gaussians.model import GaussianModel
+    from glasssplat.gaussians.ply import load_graphdeco_ply, save_graphdeco_ply
+    g = torch.Generator().manual_seed(0)
+    m = GaussianModel.random_in_box(50, 1.0, 3, g)
+    m.params["shN"].data = torch.randn(50, 15, 3, generator=g)
+    save_graphdeco_ply(m, tmp_path / "s.ply")
+    m2 = load_graphdeco_ply(tmp_path / "s.ply")
+    assert m2.sh_degree == 3
+    for k in m.params:
+        assert torch.allclose(m.params[k], m2.params[k]), k
+
+
+def test_mipnerf360_loader_reads_colmap_and_converts_axes(tmp_path):
+    import struct
+
+    from PIL import Image
+
+    from glasssplat.data.mipnerf360 import load_mipnerf360
+    scene = tmp_path / "toy"
+    (scene / "sparse" / "0").mkdir(parents=True); (scene / "images").mkdir()
+    W0, H0 = 64, 48
+    with open(scene / "sparse" / "0" / "cameras.bin", "wb") as f:
+        f.write(struct.pack("<Q", 1) + struct.pack("<iiQQ", 1, 1, 2 * W0, 2 * H0) + struct.pack("<4d", 100, 110, 64, 48))
+    centres = []
+    with open(scene / "sparse" / "0" / "images.bin", "wb") as f:
+        f.write(struct.pack("<Q", 9))
+        for i in range(9):
+            c = np.array([i * 0.1, 1.0, -2.0]); centres.append(c)
+            t = -c
+            f.write(struct.pack("<idddddddi", i + 1, 1, 0, 0, 0, *t, 1) + f"img{i:02d}.png".encode() + b"\x00"
+                    + struct.pack("<Q", 0))
+            Image.fromarray(np.full((H0, W0, 3), 20 * i, np.uint8)).save(scene / "images" / f"img{i:02d}.png")
+    data = load_mipnerf360(tmp_path, "toy", downscale=2)
+    assert data.images.shape == (9, H0 // 2, W0 // 2, 3)
+    assert data.heldout == [True] + [False] * 7 + [True]
+    cam = data.cameras[3]
+    assert np.allclose(cam.center, centres[3])
+    assert np.isclose(cam.fx, 100 * (W0 / 2) / (2 * W0)) and cam.width == W0 // 2
+    assert np.allclose(-cam.c2w[:3, 2], [0, 0, 1])
+    assert np.allclose(cam.viewmat[:3, :3], np.eye(3))
