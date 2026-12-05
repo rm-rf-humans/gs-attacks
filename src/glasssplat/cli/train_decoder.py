@@ -26,6 +26,9 @@ def main(argv: list[str] | None = None) -> None:
         if ctx.decoder_path(name).exists() and not args.force:
             print(f"[train-decoder] {name}: exists, skipping")
             continue
+        if name == "guardsplat":
+            print("[train-decoder] guardsplat: import it with `glasssplat import-official --decoder-pkl ...`")
+            continue
         merged = deep_merge(s1.get("common", {}), s1.get(name, {}) or {})
         cfg = Stage1Config.from_dict({**merged, "decoder": merged.get("decoder", name)})
         log = RunLogger(ctx.decoder_dir(name), {"stage1": cfg.__dict__, "scenes": ctx.splits.decoder_train})

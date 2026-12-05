@@ -58,7 +58,7 @@ class Report:
         for d in sorted((self.ctx.out / "scenes").glob("*/metrics.json")):
             m = read_json(d)
             rows.append([m["scene"], m["n_gaussians"], m["floats_per_gaussian"], m["heldout_psnr"], m["heldout_ssim"],
-                         m["train_psnr"], round(m["seconds"])])
+                         m["train_psnr"], round(m["seconds"]) if math.isfinite(m["seconds"]) else "–"])
         self.h("1. Clean 3DGS reconstructions (held-out = every 8th camera)")
         self.p(table(["scene", "#Gaussians", "floats/G", "held-out PSNR", "held-out SSIM", "train PSNR", "time (s)"], rows))
 
@@ -69,6 +69,8 @@ class Report:
             if not f.exists():
                 continue
             m = read_json(f)
+            if "clean_bce" not in m:
+                continue
             rows.append([name, m["params"], m["clean_bce"], m["clean_bit_acc"], m["clean_psnr"],
                          m["distorted_bce"], m["distorted_bit_acc"], m["clean_null_bit_acc"], round(m["seconds"])])
             self.check(f"{name}: unmarked crops decode at chance", abs(m["clean_null_bit_acc"] - 0.5) < 0.03,

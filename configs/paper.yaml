@@ -1,0 +1,22 @@
+_base_: initial.yaml
+
+out_root: outputs_paper
+splits: proposal
+image_size: 800
+mip_downscale: 2
+
+stage1:
+  common:
+    steps: 20000
+
+tune_lambda:
+  budget_ref: clean
+  min_psnr_vs_clean: 42
+  grid: [2, 3, 4, 5, 6, 8, 10, 15, 30]
+
+guardsplat_embed: {}
+
+experiments:
+  decoders: [cnn, vit, guardsplat]
+  messages: [0, 1]
+  seeds: [0, 1]

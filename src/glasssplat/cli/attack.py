@@ -114,6 +114,9 @@ def main(argv: list[str] | None = None) -> None:
         for scene in args.scenes or list(ctx.splits.test):
             for msg in exp["messages"][:1]:
                 for seed in exp["seeds"]:
+                    if not (ctx.run_dir(dec, scene, msg, seed) / "marked.pt").exists():
+                        print(f"[attack] {dec}/{scene}/m{msg}_s{seed}: no marked scene, skipping")
+                        continue   # e.g. the official GuardSplat code made one run per scene
                     run_attack(ctx, dec, scene, msg, seed, force=args.force)
 
 
