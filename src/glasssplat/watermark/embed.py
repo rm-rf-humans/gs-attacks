@@ -7,6 +7,7 @@ import torch
 import torch.nn.functional as F
 
 from glasssplat.data.nerf_synthetic import SceneData
+from glasssplat.eval.poses import jitter_cameras
 from glasssplat.gaussians.model import GaussianModel
 from glasssplat.gaussians.render import render, render_many
 from glasssplat.metrics.image import image_loss
@@ -25,6 +26,8 @@ class EmbedConfig:
     views_per_step: int = 8
     lam: float = 1.0
     delta_reg: float = 0.0
+    pose_jitter_deg: float = 0.0
+    pose_jitter_shift: float = 0.0
     distortions: dict | None = None
     log_every: int = 100
     seed: int = 0
@@ -49,7 +52,12 @@ def _optimizer(model: GaussianModel, cfg: EmbedConfig) -> torch.optim.Optimizer:
 
 def optimise_message(model: GaussianModel, scene: SceneData, decoder: WatermarkDecoder, target: torch.Tensor,
                      cfg: EmbedConfig, device: torch.device, view_idx: list[int],
-                     reference: torch.Tensor, logger: RunLogger | None = None, tag: str = "embed") -> GaussianModel:
+                     reference: torch.Tensor, logger: RunLogger | None = None, tag: str = "embed",
+                     reference_model: GaussianModel | None = None) -> GaussianModel:
+    jitter = cfg.pose_jitter_deg > 0 or cfg.pose_jitter_shift > 0
+    if jitter and reference_model is None:
+        raise ValueError("pose jitter needs reference_model")
+    jrng = np.random.default_rng(cfg.seed + 7919)
     rng = np.random.default_rng(cfg.seed)
     decoder.eval()
     for p in decoder.parameters():
@@ -62,7 +70,12 @@ def optimise_message(model: GaussianModel, scene: SceneData, decoder: WatermarkD
     for step in range(cfg.steps):
         pick = rng.choice(len(view_idx), size=cfg.views_per_step, replace=False)
         cams = [scene.cameras[view_idx[i]] for i in pick]
-        ref = reference[pick].to(device)
+        if jitter:
+            cams = jitter_cameras(cams, jrng, cfg.pose_jitter_deg, cfg.pose_jitter_shift, scene.extent)
+            with torch.no_grad():
+                ref = render(reference_model, cams, background=scene.background).image
+        else:
+            ref = reference[pick].to(device)
         img = render(model, cams, background=scene.background).image
         if cfg.distortion:
             dec_in = torch.cat([distort(img[i:i + 1]) for i in range(img.shape[0])])
@@ -88,6 +101,9 @@ def optimise_message(model: GaussianModel, scene: SceneData, decoder: WatermarkD
 def embed_message(clean: GaussianModel, scene: SceneData, decoder: WatermarkDecoder, message: torch.Tensor,
                   cfg: EmbedConfig, device: torch.device, logger: RunLogger | None = None) -> GaussianModel:
     train_idx = scene.train_idx
-    reference = render_many(clean, [scene.cameras[i] for i in train_idx], background=scene.background)
+    jitter = cfg.pose_jitter_deg > 0 or cfg.pose_jitter_shift > 0
+    reference = None if jitter else render_many(clean, [scene.cameras[i] for i in train_idx],
+                                                background=scene.background)
     marked = clean.clone()
-    return optimise_message(marked, scene, decoder, message, cfg, device, train_idx, reference, logger, "embed")
+    return optimise_message(marked, scene, decoder, message, cfg, device, train_idx, reference, logger, "embed",
+                            reference_model=clean if jitter else None)

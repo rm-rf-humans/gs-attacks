@@ -41,6 +41,20 @@ def jittered_poses(cams: list[Camera], n: int, extent: float, seed: int = 0, max
     return out
 
 
+def jitter_cameras(cams: list[Camera], rng: np.random.Generator, max_rot_deg: float, max_shift: float,
+                   extent: float) -> list[Camera]:
+    out = []
+    for i, base in enumerate(cams):
+        axis = rng.normal(size=3); axis /= np.linalg.norm(axis)
+        ang = np.deg2rad(rng.uniform(0, max_rot_deg))
+        Kx = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+        c2w = base.c2w.copy()
+        c2w[:3, :3] = c2w[:3, :3] @ (np.eye(3) + np.sin(ang) * Kx + (1 - np.cos(ang)) * Kx @ Kx)
+        c2w[:3, 3] += rng.uniform(-1, 1, 3) * max_shift * extent
+        out.append(base.with_pose(c2w, f"{base.name}_j{i}"))
+    return out
+
+
 def random_eval_poses(scene, n: int, seed: int = 0) -> list[Camera]:
     if scene.meta.get("source") == "mipnerf360":
         return jittered_poses([scene.cameras[i] for i in scene.train_idx], n, scene.extent, seed)

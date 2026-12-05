@@ -15,6 +15,9 @@ ABLATIONS: dict[str, dict] = {
     "params_all": {"params": "all"},
     "no_distortion": {"distortion": False},
     "views1": {"views_per_step": 1},
+    "jit3": {"pose_jitter_deg": 3.0, "pose_jitter_shift": 0.02},
+    "jit6": {"pose_jitter_deg": 6.0, "pose_jitter_shift": 0.05},
+    "jit10": {"pose_jitter_deg": 10.0, "pose_jitter_shift": 0.1},
 }
 
 
@@ -25,8 +28,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--only", nargs="*", choices=sorted(ABLATIONS))
     args = ap.parse_args(argv)
     ctx = make_context(args)
+    default = [n for n in ABLATIONS if not n.startswith("jit")]
     for scene in args.scenes or list(ctx.splits.validation):
-        for name in args.only or ABLATIONS:
+        for name in args.only or default:
             run_embedding(ctx, args.decoder, scene, 0, 0, ABLATIONS[name], tag=f"@ablate-{name}")
 
 
