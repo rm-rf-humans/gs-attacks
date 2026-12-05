@@ -2,6 +2,8 @@
 
 Pipeline order:  download -> reconstruct -> train-decoder -> calibrate -> tune-lambda -> embed ->
 attack -> ablate -> camerapath -> paths -> report
+(import-official brings in scenes trained by the original 3DGS code and GuardSplat's decoder and
+watermarked scenes, in place of reconstruct / train-decoder / embed for those.)
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ COMMANDS = {
     "camerapath": "glasssplat.cli.camerapath",
     "paths": "glasssplat.cli.paths",
     "report": "glasssplat.cli.report",
+    "import-official": "glasssplat.cli.import_official",
 }
 
 

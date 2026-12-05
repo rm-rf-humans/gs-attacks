@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 from glasssplat.attacks.image_edits import IMAGE_EDITS
@@ -29,7 +30,7 @@ def test_jpeg_quality_ordering_and_gradient():
 def test_decoders_shapes_and_sizes():
     x = torch.rand(2, 3, 200, 200)
     sizes = {}
-    for name in DECODERS:
+    for name in ("spread_spectrum", "cnn", "vit"):
         d = build_decoder(name)
         assert d(x).shape == (2, 32)
         sizes[name] = d.num_parameters()
@@ -82,3 +83,19 @@ def test_distortion_curriculum_zero_is_identity_for_geometric_ops():
 def test_stage1_ramp():
     from glasssplat.watermark.stage1 import ramp
     assert ramp(0, 100, 100) == 0.0 and ramp(150, 100, 100) == 0.5 and ramp(500, 100, 100) == 1.0
+
+
+def test_guardsplat_decoder_matches_official_layout(tmp_path):
+    pytest.importorskip("clip")
+    from glasssplat.watermark.decoders.guardsplat import GuardSplatDecoder
+    from glasssplat.watermark.stage1 import load_decoder, write_decoder
+    mlp = torch.nn.Sequential(torch.nn.Linear(512, 256), torch.nn.GELU(), torch.nn.Linear(256, 256),
+                              torch.nn.GELU(), torch.nn.Linear(256, 32))
+    pkl = tmp_path / "CLIP-MsgDecoder-32.pkl"
+    torch.save({"model": {f"msg_decoder.{k}": v for k, v in mlp.state_dict().items()}, "data": [], "b2t_maps": None}, pkl)
+    dec, extra = GuardSplatDecoder.from_official(pkl)
+    assert torch.equal(dec.msg_decoder[4].weight, mlp[4].weight) and "data" in extra
+    write_decoder(dec, "guardsplat", {"bits": 32}, tmp_path / "decoder.pt")
+    dec2 = load_decoder(tmp_path / "decoder.pt")
+    x = torch.rand(2, 3, 100, 150)
+    assert torch.allclose(dec(x), dec2(x), atol=1e-5)

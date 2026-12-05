@@ -20,7 +20,7 @@ from glasssplat.gaussians.model import GaussianModel
 from glasssplat.gaussians.render import render
 from glasssplat.metrics.detection import majority_vote
 from glasssplat.utils.logging import read_json, write_json
-from glasssplat.watermark.messages import random_message
+from glasssplat.watermark.messages import run_message
 from glasssplat.watermark.stage1 import load_decoder
 
 
@@ -36,7 +36,7 @@ def evaluate_paths(ctx: Context, decoder_name: str, scene: str, msg: int, seed: 
     data = ctx.load_scene(scene)
     dec = load_decoder(ctx.decoder_path(decoder_name), ctx.device)
     taus = load_calibration(ctx, decoder_name)["tau"]
-    message = random_message(msg)
+    message = run_message(run_dir, msg)
     paths = path_cameras(data, paths_json, spec)
     flat = [c for p in paths for c in p]
     held = [data.cameras[i] for i in data.heldout_idx]

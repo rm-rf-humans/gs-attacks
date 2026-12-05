@@ -31,7 +31,9 @@ from glasssplat.utils.config import deep_merge
 from glasssplat.utils.logging import RunLogger
 from glasssplat.utils.seed import seed_everything
 from glasssplat.watermark.embed import EmbedConfig, embed_message
-from glasssplat.watermark.messages import random_message, to_str
+from glasssplat.watermark.decoders.guardsplat import GuardSplatDecoder
+from glasssplat.watermark.guardsplat_embed import GuardSplatEmbedConfig, guardsplat_embed
+from glasssplat.watermark.messages import owner_message, to_str
 from glasssplat.watermark.stage1 import load_decoder
 
 
@@ -57,26 +59,45 @@ def run_embedding(ctx: Context, decoder_name: str, scene: str, msg: int, seed: i
         from glasssplat.utils.logging import read_json
         return read_json(run_dir / "metrics.json")
     seed_everything(seed)
-    base = dict(ctx.cfg.get("embed", {}))
-    lam = tuned_lambda(ctx, decoder_name)
-    if lam is not None:
-        base["lam"] = lam
-    elif ctx.cfg.get("tune_lambda", {}).get("required", False) and "lam" not in (embed_overrides or {}):
-        raise SystemExit(f"[embed] no tuned lambda for {decoder_name}: run `glasssplat tune-lambda` first")
-    ecfg = EmbedConfig.from_dict({**deep_merge(base, embed_overrides or {}), "seed": seed})
     data = ctx.load_scene(scene)
     clean = GaussianModel.load(ctx.clean_path(scene), ctx.device)
     dec = load_decoder(ctx.decoder_path(decoder_name), ctx.device)
-    cal = load_calibration(ctx, decoder_name)
-    taus = cal["tau"]
-    message = random_message(msg)
-    log = RunLogger(run_dir, {"decoder": decoder_name, "scene": scene, "message": to_str(message), "seed": seed,
-                              "embed": ecfg.__dict__, "tau": taus})
-
-    t0 = time.time()
-    marked = embed_message(clean, data, dec, message, ecfg, ctx.device, log)
+    message = owner_message(ctx.decoder_dir(decoder_name), msg)
+    if isinstance(dec, GuardSplatDecoder):
+        ecfg = GuardSplatEmbedConfig.from_dict({**ctx.cfg.get("guardsplat_embed", {}), **(embed_overrides or {}),
+                                                "seed": seed})
+        log = RunLogger(run_dir, {"decoder": decoder_name, "scene": scene, "message": to_str(message), "seed": seed,
+                                  "embed": ecfg.__dict__, "embed_source": "port"})
+        t0 = time.time()
+        marked = guardsplat_embed(clean, data, dec, message, ecfg, ctx.device, log)
+    else:
+        base = dict(ctx.cfg.get("embed", {}))
+        lam = tuned_lambda(ctx, decoder_name)
+        if lam is not None:
+            base["lam"] = lam
+        elif ctx.cfg.get("tune_lambda", {}).get("required", False) and "lam" not in (embed_overrides or {}):
+            raise SystemExit(f"[embed] no tuned lambda for {decoder_name}: run `glasssplat tune-lambda` first")
+        ecfg = EmbedConfig.from_dict({**deep_merge(base, embed_overrides or {}), "seed": seed})
+        log = RunLogger(run_dir, {"decoder": decoder_name, "scene": scene, "message": to_str(message), "seed": seed,
+                                  "embed": ecfg.__dict__})
+        t0 = time.time()
+        marked = embed_message(clean, data, dec, message, ecfg, ctx.device, log)
     embed_seconds = time.time() - t0
+    return evaluate_marked(ctx, decoder_name + tag, scene, msg, seed, marked, message, dec, run_dir,
+                           {"embed_seconds": embed_seconds, "embed_cfg": ecfg.__dict__}, with_edits)
+
+
+def evaluate_marked(ctx: Context, run_name: str, scene: str, msg: int, seed: int, marked: GaussianModel,
+                    message: torch.Tensor, dec, run_dir, extra: dict, with_edits: bool = True) -> dict:
+    decoder_name = run_name.split("@")[0]
+    data = ctx.load_scene(scene)
+    clean = GaussianModel.load(ctx.clean_path(scene), ctx.device)
+    taus = load_calibration(ctx, decoder_name)["tau"]
+    cfg = None if (run_dir / "config.yaml").exists() else {"run": run_name, "scene": scene,
+                                                            "message": to_str(message), "seed": seed, **extra}
+    log = RunLogger(run_dir, cfg)
     marked.save(run_dir / "marked.pt")
+    torch.save(message.cpu(), run_dir / "message.pt")
 
     held = [data.cameras[i] for i in data.heldout_idx]
     train_cams = [data.cameras[i] for i in data.train_idx]
@@ -84,8 +105,7 @@ def run_embedding(ctx: Context, decoder_name: str, scene: str, msg: int, seed: i
     gt_held = torch.from_numpy(data.images[data.heldout_idx]).permute(0, 3, 1, 2)
     clean_held = render_many(clean, held, background=bg)
 
-    res: dict = {"decoder": decoder_name + tag, "scene": scene, "message_id": msg, "seed": seed,
-                 "embed_seconds": embed_seconds, "embed_cfg": ecfg.__dict__, "tau": taus}
+    res: dict = {"decoder": run_name, "scene": scene, "message_id": msg, "seed": seed, "tau": taus, **extra}
     res["embed_cost"] = quality(marked, clean_held, held, bg)
     res["marked_vs_gt"] = quality(marked, gt_held, held, bg)
     res["clean_vs_gt"] = quality(clean, gt_held, held, bg)
@@ -99,7 +119,7 @@ def run_embedding(ctx: Context, decoder_name: str, scene: str, msg: int, seed: i
     res["psnr_drop_vs_gt"] = res["clean_vs_gt"]["psnr"] - res["marked_vs_gt"]["psnr"]
     if not with_edits:
         log.save_json("metrics.json", res)
-        print(f"[embed] {decoder_name+tag}/{scene}: lam={ecfg.lam:g} drop {res['psnr_drop_vs_gt']:.2f} dB, "
+        print(f"[embed] {run_name}/{scene}: drop {res['psnr_drop_vs_gt']:.2f} dB, "
               f"held-out BA {res['heldout']['bit_acc']:.3f} BCE {res['heldout']['bce']:.3f}")
         return res
     res["image_edits"] = {name: summarise(decode_cameras(marked, held, dec, ctx.device, bg, edit=f), message, taus, seed)
@@ -116,7 +136,7 @@ def run_embedding(ctx: Context, decoder_name: str, scene: str, msg: int, seed: i
                 "heldout_idx": data.heldout_idx}, run_dir / "heldout_probs.pt")
     res["per_bit_acc_heldout"] = per_bit_accuracy(probs_held, message).tolist()
     log.save_json("metrics.json", res)
-    print(f"[embed] {decoder_name+tag}/{scene}/m{msg}_s{seed}: cost PSNR {res['embed_cost']['psnr']:.2f} dB, "
+    print(f"[embed] {run_name}/{scene}/m{msg}_s{seed}: cost PSNR {res['embed_cost']['psnr']:.2f} dB, "
           f"held-out BA {res['heldout']['bit_acc']:.3f} BCE {res['heldout']['bce']:.3f} "
           f"TPR@1 {res['heldout'].get('tpr@n1', float('nan')):.2f}")
     return res

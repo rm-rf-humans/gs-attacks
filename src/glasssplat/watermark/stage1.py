@@ -139,13 +139,20 @@ def train_stage1(cfg: Stage1Config, data_root: Path, scenes: list[str], device: 
 
 
 def save_decoder(decoder: WatermarkDecoder, cfg: Stage1Config, path: Path) -> None:
+    write_decoder(decoder, cfg.decoder, {"bits": cfg.bits, "input_size": cfg.crop, **cfg.decoder_kwargs}, path)
+
+
+def write_decoder(decoder: WatermarkDecoder, name: str, kwargs: dict, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"name": cfg.decoder, "kwargs": {"bits": cfg.bits, "input_size": cfg.crop, **cfg.decoder_kwargs},
-                "state_dict": decoder.state_dict()}, path)
+    sd = decoder.learned_state_dict() if hasattr(decoder, "learned_state_dict") else decoder.state_dict()
+    torch.save({"name": name, "kwargs": kwargs, "state_dict": sd}, path)
 
 
 def load_decoder(path: str | Path, device="cpu") -> WatermarkDecoder:
     ckpt = torch.load(path, map_location="cpu", weights_only=False)
     dec = build_decoder(ckpt["name"], **ckpt["kwargs"])
-    dec.load_state_dict(ckpt["state_dict"])
+    partial = hasattr(dec, "learned_state_dict")
+    missing, unexpected = dec.load_state_dict(ckpt["state_dict"], strict=not partial)
+    if partial and (unexpected or any(k.startswith(dec.learned_prefix) for k in missing)):
+        raise RuntimeError(f"{path}: learned weights do not match ({missing=}, {unexpected=})")
     return dec.to(device).eval()

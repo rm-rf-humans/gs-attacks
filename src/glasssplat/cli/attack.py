@@ -20,7 +20,7 @@ import torch
 from glasssplat.attacks.whitebox import WhiteBoxConfig, whitebox_attack
 from glasssplat.cli.calibrate import load_calibration
 from glasssplat.cli.common import Context, base_parser, make_context
-from glasssplat.eval.poses import random_sphere_poses
+from glasssplat.eval.poses import random_eval_poses
 from glasssplat.eval.verify import decode_cameras, summarise
 from glasssplat.gaussians.model import GaussianModel
 from glasssplat.gaussians.render import render_many
@@ -30,7 +30,7 @@ from glasssplat.metrics.divergence import js_divergence, score_histogram
 from glasssplat.metrics.image import psnr
 from glasssplat.utils.logging import RunLogger, read_json
 from glasssplat.utils.seed import seed_everything
-from glasssplat.watermark.messages import random_message
+from glasssplat.watermark.messages import run_message
 from glasssplat.watermark.stage1 import load_decoder
 
 
@@ -53,13 +53,13 @@ def run_attack(ctx: Context, decoder_name: str, scene: str, msg: int, seed: int,
     dec = load_decoder(ctx.decoder_path(decoder_name), ctx.device)
     cal = load_calibration(ctx, decoder_name)
     taus = cal["tau"]
-    message = random_message(msg)
+    message = run_message(run_dir, msg)
     recon_seconds = read_json(ctx.scene_dir(scene) / "metrics.json")["seconds"]
     null_hist = torch.tensor(cal["null_hist_n1"], dtype=torch.float64).numpy()
 
     held = [data.cameras[i] for i in data.heldout_idx]
     train_cams = [data.cameras[i] for i in data.train_idx]
-    rand_cams = random_sphere_poses(data.cameras[0], e["random_eval_poses"], data.extent, seed=777)
+    rand_cams = random_eval_poses(data, e["random_eval_poses"], seed=777)
     gt_held = torch.from_numpy(data.images[data.heldout_idx]).permute(0, 3, 1, 2)
     bg = data.background
     marked_psnr = float(psnr(render_many(marked, held, background=bg), gt_held).mean())

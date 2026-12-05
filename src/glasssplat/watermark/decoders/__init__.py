@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from glasssplat.watermark.decoders.base import WatermarkDecoder
 from glasssplat.watermark.decoders.cnn import CNNDecoder
+from glasssplat.watermark.decoders.guardsplat import GuardSplatDecoder
 from glasssplat.watermark.decoders.spread_spectrum import SpreadSpectrumDecoder
 from glasssplat.watermark.decoders.vit import ViTDecoder
 
@@ -9,6 +10,7 @@ DECODERS: dict[str, type[WatermarkDecoder]] = {
     "spread_spectrum": SpreadSpectrumDecoder,
     "cnn": CNNDecoder,
     "vit": ViTDecoder,
+    "guardsplat": GuardSplatDecoder,
 }
 
 
