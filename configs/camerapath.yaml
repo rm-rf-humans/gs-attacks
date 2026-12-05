@@ -1,0 +1,47 @@
+seed: 0
+out_root: outputs/camerapath
+run_name: default
+
+data:
+  root: data/re10k_cap
+  fps: 10
+  use_cache: true
+
+events:
+  still_quantile: 0.10
+  smooth_window: 1
+
+model:
+  max_duration: 100
+  no_repeat: true
+  unigram_k: 1.0
+  markov_k: 0.5
+
+gru:
+  embed_dim: 32
+  hidden: 128
+  layers: 1
+  dropout: 0.1
+  max_len: 64
+  device: cpu
+  epochs: 40
+  batch_size: 128
+  lr: 2.0e-3
+  weight_decay: 1.0e-5
+  duration_weight: 0.5
+  patience: 5
+
+generation:
+  n_prefixes: 500
+  min_events: 3
+  n_samples: 10
+
+diagnostics:
+  train_subsample: 2000
+  edit_n_queries: 500
+  edit_max_len: 30
+  edit_long_min: 5
+
+output:
+  n_saved_paths: 40
+  n_examples: 12
