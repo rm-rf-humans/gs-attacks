@@ -1,0 +1,57 @@
+diff --git a/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_bwd.metal b/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_bwd.metal
+index 1580252..0be7d01 100644
+--- a/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_bwd.metal
++++ b/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_bwd.metal
+@@ -27,6 +27,7 @@ constant constexpr uint  TILE_SIZE              = 16u;
+ constant constexpr uint  BLOCK_SIZE             = TILE_SIZE * TILE_SIZE;
+ constant constexpr float MAX_ALPHA              = 0.99f;
+ constant constexpr float MIN_ONE_MINUS_ALPHA    = 1e-7f;
++constant constexpr float ALPHA_THRESHOLD        = 1.0f / 255.0f;
+ 
+ kernel void rasterize_to_pixels_3dgs_bwd(
+     // gradient outputs (atomic — one per leaf input)
+@@ -115,8 +116,9 @@ kernel void rasterize_to_pixels_3dgs_bwd(
+                           + cn.y * dx * dy;
+         const float vis = exp(-sigma);
+         float alpha = min(MAX_ALPHA, opac * vis);
+-        if (sigma < 0.0f) {
+-            alpha = 0.0f;
++        // patched (GlassSplat): mirror the forward's skip of faint splats.
++        if (sigma < 0.0f || alpha < ALPHA_THRESHOLD) {
++            continue;
+         }
+ 
+         // Rewind transmittance: T_at_g = T_after_g / (1 - alpha)
+diff --git a/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_fwd.metal b/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_fwd.metal
+index 8c3759b..b25a6dd 100644
+--- a/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_fwd.metal
++++ b/gsplat/mps/_shaders/rasterize_to_pixels_3dgs_fwd.metal
+@@ -98,7 +98,7 @@ kernel void rasterize_to_pixels_3dgs_fwd(
+     const float py = (float)pix_y + 0.5f;
+ 
+     float T = 1.0f;
+-    int   cur_idx = 0;
++    int   cur_idx = range_start - 1;   // patched: 'nothing composited' sentinel
+     bool  done = !inside;
+     float pix_out[CDIM] = {0.0f, 0.0f, 0.0f};
+ 
+@@ -119,10 +119,16 @@ kernel void rasterize_to_pixels_3dgs_fwd(
+                 0.5f * (cn.x * dx * dx + cn.z * dy * dy) + cn.y * dx * dy;
+             float alpha = opac * exp(-sigma);
+             alpha = min(MAX_ALPHA, alpha);
+-            if (sigma < 0.0f) {
+-                alpha = 0.0f;
++            // patched (GlassSplat): CUDA gsplat semantics. Skip faint splats and stop
++            // once transmittance is exhausted, so the backward's transmittance rewind
++            // T /= (1 - alpha) starts from T_final >= 1e-4 instead of 0.
++            if (sigma < 0.0f || alpha < ALPHA_THRESHOLD) {
++                continue;
++            }
++            const float next_T = T * (1.0f - alpha);
++            if (next_T <= TRANSMITTANCE_THRESHOLD) {
++                break;
+             }
+-            const float next_T = T * max(1.0f - alpha, 1e-7f);
+             const float vis = alpha * T;
+             const uint c_off = (uint)g * CDIM;
+             pix_out[0] += colors[c_off + 0] * vis;
