@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -29,7 +31,23 @@ def scene_image_paths(data_root: Path, scene: str) -> list[Path]:
 
 @lru_cache(maxsize=4096)
 def _load_photo_u8(path: Path, max_side: int) -> np.ndarray:
-    return (load_photo(path, max_side) * 255).round().astype(np.uint8)
+    cache = path.parent / f".cache_{max_side}" / f"{path.name}.npy"
+    if cache.exists():
+        return np.load(cache)
+    img = (load_photo(path, max_side) * 255).round().astype(np.uint8)
+    try:
+        cache.parent.mkdir(exist_ok=True)
+        tmp = cache.with_suffix(f".{os.getpid()}.tmp.npy")
+        np.save(tmp, img)
+        os.replace(tmp, cache)   # atomic: concurrent runs never read a partial file
+    except OSError:
+        pass
+    return img
+
+
+def load_photos_u8(paths: list[Path], max_side: int, workers: int = 16) -> list[np.ndarray]:
+    with ThreadPoolExecutor(workers) as ex:
+        return list(ex.map(lambda p: _load_photo_u8(p, max_side), paths))
 
 
 def load_photo(path: Path, max_side: int, bg=(1.0, 1.0, 1.0)) -> np.ndarray:
@@ -46,7 +64,7 @@ def load_photo(path: Path, max_side: int, bg=(1.0, 1.0, 1.0)) -> np.ndarray:
 class GPUCropSampler:
     def __init__(self, paths: list[Path], device: torch.device, crop: int = 128, max_side: int = 400,
                  min_scale: float = 0.35, seed: int = 0):
-        self.images = [torch.from_numpy(_load_photo_u8(p, max_side)).permute(2, 0, 1).to(device) for p in paths]
+        self.images = [torch.from_numpy(a).permute(2, 0, 1).to(device) for a in load_photos_u8(paths, max_side)]
         self.crop, self.min_scale = crop, min_scale
         self.rng = np.random.default_rng(seed)
 
@@ -69,7 +87,7 @@ class GPUCropSampler:
 class CropDataset(Dataset):
     def __init__(self, paths: list[Path], crop: int = 128, max_side: int = 400,
                  min_scale: float = 0.35, length: int = 100_000, seed: int = 0):
-        self.images = [torch.from_numpy(_load_photo_u8(p, max_side)).permute(2, 0, 1) for p in paths]
+        self.images = [torch.from_numpy(a).permute(2, 0, 1) for a in load_photos_u8(paths, max_side)]
         self.crop, self.min_scale, self.length = crop, min_scale, length
         self.rng = np.random.default_rng(seed)
 
