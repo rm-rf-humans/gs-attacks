@@ -11,3 +11,13 @@ def test_jitter_cameras_bounds():
         cos = (np.trace(c.c2w[:3, :3].T @ c2w[:3, :3]) - 1) / 2
         assert np.degrees(np.arccos(np.clip(cos, -1, 1))) <= 5.0 + 1e-6
         assert np.abs(c.c2w[:3, 3] - c2w[:3, 3]).max() <= 0.2 + 1e-9
+
+
+def test_random_translate_zero_is_identity_and_shift_moves_content():
+    import numpy as np
+    import torch
+    from glasssplat.watermark.embed import random_translate
+    x = torch.zeros(1, 3, 32, 32); x[..., 10:20, 10:20] = 1.0
+    assert torch.allclose(random_translate(x, 1e-9, np.random.default_rng(0)), x, atol=1e-5)
+    y = random_translate(x, 6.0, np.random.default_rng(1))
+    assert not torch.allclose(y, x, atol=1e-3) and abs(float(y.sum() - x.sum())) < 5.0

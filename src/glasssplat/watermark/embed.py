@@ -28,6 +28,7 @@ class EmbedConfig:
     delta_reg: float = 0.0
     pose_jitter_deg: float = 0.0
     pose_jitter_shift: float = 0.0
+    shift_eot_px: float = 0.0
     distortions: dict | None = None
     log_every: int = 100
     seed: int = 0
@@ -81,6 +82,8 @@ def optimise_message(model: GaussianModel, scene: SceneData, decoder: WatermarkD
             dec_in = torch.cat([distort(img[i:i + 1]) for i in range(img.shape[0])])
         else:
             dec_in = img
+        if cfg.shift_eot_px > 0:
+            dec_in = random_translate(dec_in, cfg.shift_eot_px, jrng)
         logits = decoder(dec_in)
         bce = F.binary_cross_entropy_with_logits(logits, target.expand_as(logits))
         fid = image_loss(img, ref)
@@ -96,6 +99,17 @@ def optimise_message(model: GaussianModel, scene: SceneData, decoder: WatermarkD
             logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
     model.set_trainable("all")
     return model
+
+
+def random_translate(x: torch.Tensor, max_px: float, rng: np.random.Generator) -> torch.Tensor:
+    n, _, h, w = x.shape
+    t = torch.as_tensor(rng.uniform(-max_px, max_px, (n, 2)), dtype=x.dtype, device=x.device)
+    theta = torch.zeros(n, 2, 3, dtype=x.dtype, device=x.device)
+    theta[:, 0, 0] = theta[:, 1, 1] = 1.0
+    theta[:, 0, 2] = 2 * t[:, 0] / w
+    theta[:, 1, 2] = 2 * t[:, 1] / h
+    grid = F.affine_grid(theta, list(x.shape), align_corners=False)
+    return F.grid_sample(x, grid, mode="bilinear", padding_mode="border", align_corners=False)
 
 
 def embed_message(clean: GaussianModel, scene: SceneData, decoder: WatermarkDecoder, message: torch.Tensor,
