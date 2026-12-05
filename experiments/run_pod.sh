@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 G=".venv/bin/python -m glasssplat.cli.main"
 CFG="--config configs/initial.yaml $*"
 TEST_SCENES=(lego ship)
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-16} MKL_NUM_THREADS=${MKL_NUM_THREADS:-16}
 mkdir -p logs; : > logs/FAILED
 
 run() {
@@ -30,6 +31,14 @@ chain() {
 }
 
 $G download --what nerf_synthetic re10k_cap --nerf-scenes drums ficus materials mic hotdog lego ship
+
+.venv/bin/python - <<'EOF'
+from pathlib import Path
+from glasssplat.data.photos import load_photos_u8, scene_image_paths
+paths = [p for s in ("drums", "ficus", "materials", "mic", "hotdog") for p in scene_image_paths(Path("data"), s)]
+load_photos_u8(paths, 400, workers=64)
+print(f"photo cache: {len(paths)} photos")
+EOF
 
 run 0 reconstruct reconstruct $CFG &
 run 0 decoder_spread_spectrum train-decoder $CFG --decoders spread_spectrum &
