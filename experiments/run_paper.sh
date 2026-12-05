@@ -34,7 +34,15 @@ for d in cnn vit; do
   gpu=$([[ $d == cnn ]] && echo 0 || echo 1)
   for l in $GRID; do run $gpu "tune_lambda_${d}_$l" tune-lambda $CFG --decoders $d --lams $l & done
 done
-run 0 import_guardsplat import-official $CFG --scenes-root "$GS_OUT/3dgs" --wm-root "$GS_OUT/wm" --wm-scenes lego ship &
+official_wm_ready() {
+  for s in lego ship; do
+    [[ -f $GS_OUT/wm/$s/wm_seconds.txt ]] || return 1
+    pgrep -f "[r]un_watermark.py .*--sdir $GS_OUT/wm/$s " > /dev/null && return 1
+  done
+  return 0
+}
+( until official_wm_ready; do sleep 30; done
+  run 0 import_guardsplat import-official $CFG --scenes-root "$GS_OUT/3dgs" --wm-root "$GS_OUT/wm" --wm-scenes lego ship ) &
 for s in "${REAL[@]}"; do run 1 "embed_guardsplat_$s" embed $CFG --decoders guardsplat --scenes $s & done
 for s in lego ship; do run 0 "embed_guardsplat_port_$s" embed $CFG --decoders guardsplat --scenes $s --tag @port & done
 wait
