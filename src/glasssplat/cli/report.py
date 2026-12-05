@@ -161,6 +161,15 @@ class Report:
                  r["embed_cost"]["psnr"], r.get("psnr_drop_vs_gt"), r.get("embed_seconds")] for r in runs]
         self.p(table(["run", "scene", "embedding", "official-camera bit acc", "held-out bit acc", "TPR n=16",
                       "train-view bit acc", "PSNR vs clean", "PSNR drop vs GT", "embed s"], rows))
+        oc = [read_json(f) for f in sorted((self.ctx.out / "runs").glob("*/*/*/official_cams_metrics.json"))
+              if self.is_main_run(f.parts[-4])]
+        if oc:
+            self.p("\nGuardSplat's own verification protocol: its 200 Blender test poses (30° ring, r = 4.03), "
+                   "which neither the embedding of our decoders nor the attacker uses. `attacked_lam<λ_a>` = "
+                   "after our l3 attack (optimised on our training views only).\n")
+            rows = [[r["run"], r["scene"], m, v["bit_acc"], v.get("tpr@n1"), v.get("tpr@n4"), v.get("tpr@n16")]
+                    for r in oc for m, v in r["models"].items()]
+            self.p(table(["run", "scene", "model", "bit acc", "TPR n=1", "TPR n=4", "TPR n=16"], rows))
 
     def l1_edits(self) -> None:
         runs = [r for r in self._runs() if self.is_main_run(r["decoder"])]

@@ -65,6 +65,8 @@ done
 for s in lego ship; do run 1 "attack_guardsplat_port_$s" attack $CFG --decoders guardsplat@port --scenes $s & done
 wait
 
+run 0 official_cams import-official $CFG --official-cams-runs guardsplat guardsplat@port cnn vit
+
 run 0 paths paths $CFG --decoders cnn vit guardsplat
 $G report $CFG --out results/paper_results.md
 echo "failed jobs: $(wc -l < "$LOG/FAILED")"
