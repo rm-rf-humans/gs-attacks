@@ -34,8 +34,8 @@ def evaluate_paths(ctx: Context, decoder_name: str, scene: str, msg: int, seed: 
                    spec: PathSpec) -> dict:
     run_dir = ctx.run_dir(decoder_name, scene, msg, seed)
     data = ctx.load_scene(scene)
-    dec = load_decoder(ctx.decoder_path(decoder_name), ctx.device)
-    taus = load_calibration(ctx, decoder_name)["tau"]
+    dec = load_decoder(ctx.decoder_path(decoder_name.split("@")[0]), ctx.device)
+    taus = load_calibration(ctx, decoder_name.split("@")[0])["tau"]
     message = run_message(run_dir, msg)
     paths = path_cameras(data, paths_json, spec)
     flat = [c for p in paths for c in p]

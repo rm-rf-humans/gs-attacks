@@ -147,6 +147,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--decoders", nargs="*")
     ap.add_argument("--scenes", nargs="*", help="default: test scenes")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--tag", default="", help="run-name suffix, e.g. @port (runs go to outputs/runs/<decoder><tag>/)")
     args = ap.parse_args(argv)
     ctx = make_context(args)
     exp = ctx.cfg["experiments"]
@@ -154,7 +155,7 @@ def main(argv: list[str] | None = None) -> None:
         for scene in args.scenes or list(ctx.splits.test):
             for msg in exp["messages"]:
                 for seed in exp["seeds"]:
-                    run_embedding(ctx, dec, scene, msg, seed, force=args.force)
+                    run_embedding(ctx, dec, scene, msg, seed, tag=args.tag, force=args.force)
 
 
 if __name__ == "__main__":

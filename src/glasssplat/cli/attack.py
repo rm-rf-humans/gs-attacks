@@ -50,8 +50,8 @@ def run_attack(ctx: Context, decoder_name: str, scene: str, msg: int, seed: int,
     e = ctx.cfg["eval"]
     data = ctx.load_scene(scene)
     marked = GaussianModel.load(run_dir / "marked.pt", ctx.device)
-    dec = load_decoder(ctx.decoder_path(decoder_name), ctx.device)
-    cal = load_calibration(ctx, decoder_name)
+    dec = load_decoder(ctx.decoder_path(decoder_name.split("@")[0]), ctx.device)
+    cal = load_calibration(ctx, decoder_name.split("@")[0])
     taus = cal["tau"]
     message = run_message(run_dir, msg)
     recon_seconds = read_json(ctx.scene_dir(scene) / "metrics.json")["seconds"]
