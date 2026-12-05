@@ -1,0 +1,84 @@
+data_root: data
+out_root: outputs
+splits: initial
+image_size: 256
+device: null
+
+recon:
+  steps: 7000
+  init_points: 100000
+  refine_stop: 5000
+  max_gaussians: 300000
+  eval_every: 1000
+
+stage1:
+  common:
+    bits: 32
+    crop: 128
+    encoder: pattern
+    steps: 8000
+    batch_size: 32
+    lr: 1.0e-3
+    w_img: 0.2
+    w_img_start: 1000
+    w_img_ramp: 2000
+    strength_start: 0.1
+    strength_end: 0.05
+    strength_anneal: [1000, 4000]
+    distortion_start: 300
+    distortion_ramp: 2000
+    eval_every: 1000
+  spread_spectrum:
+    steps: 1500
+    lr: 1.0e-2
+    ss_alpha: 0.03
+  cnn: {}
+  vit:
+    lr: 5.0e-4
+    weight_decay: 0.05
+    decoder_kwargs: {conv_stem: true, pool: mean, pos: sincos}
+  vit_plain:
+    decoder: vit
+    lr: 5.0e-4
+    weight_decay: 0.05
+
+embed:
+  steps: 800
+  lr: 5.0e-3
+  params: colour
+  distortion: true
+  views_per_step: 8
+  lam: 1.0
+  delta_reg: 0.0
+
+tune_lambda:
+  grid: [3, 10, 30, 100]
+  budget_db: 0.5
+  required: true
+
+attack:
+  steps: 1000
+  lr: 5.0e-3
+  params: colour
+  views_per_step: 8
+  lam_a: [0.0, 3.0, 30.0]
+
+eval:
+  fpr: 1.0e-3
+  null_poses: 400
+  null_messages: 250
+  random_eval_poses: 100
+  pool_groups: 200
+  budgets_db: [0.5, 1.5, 3.0]
+
+experiments:
+  decoders: [spread_spectrum, cnn, vit]
+  messages: [0]
+  seeds: [0]
+
+paths:
+  max_steps: 60
+  every: 3
+  scale_frac: 0.01
+  n_paths: 20
+  model: gru

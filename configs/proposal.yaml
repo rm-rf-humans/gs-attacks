@@ -1,0 +1,19 @@
+_base_: initial.yaml
+splits: proposal
+recon:
+  steps: 30000
+  refine_stop: 15000
+  max_gaussians: 1000000
+stage1:
+  common:
+    steps: 20000
+embed:
+  steps: 2000
+attack:
+  steps: 2000
+eval:
+  null_poses: 4000
+  null_messages: 25
+experiments:
+  messages: [0, 1]
+  seeds: [0, 1]
