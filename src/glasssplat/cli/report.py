@@ -36,8 +36,8 @@ def mean_std(xs: list[float]) -> str:
 
 
 class Report:
-    def __init__(self, ctx: Context):
-        self.ctx, self.parts, self.checks = ctx, [], []
+    def __init__(self, ctx: Context, fig_rel: str = "figures"):
+        self.ctx, self.parts, self.checks, self.fig_rel = ctx, [], [], fig_rel
 
     def h(self, text: str, level: int = 2) -> None:
         self.parts.append(f"\n{'#' * level} {text}\n")
@@ -101,8 +101,13 @@ class Report:
             out.append(read_json(f))
         return out
 
+    @staticmethod
+    def is_main_run(name: str) -> bool:
+        tag = name.partition("@")[2]
+        return not tag.startswith(("lam", "ablate-"))
+
     def main_table(self) -> None:
-        runs = [r for r in self._runs() if "@" not in r["decoder"]]
+        runs = [r for r in self._runs() if self.is_main_run(r["decoder"])]
         rows = []
         lam_rows = []
         for name in self._decoder_names():
@@ -142,8 +147,23 @@ class Report:
         self.p("\nMean over test scenes (± std where more than one run):\n")
         self.p(table(["decoder", "PSNR drop (dB)", "BCE", "bit acc", "TPR n=16"], summ))
 
+    def guardsplat(self) -> None:
+        runs = [r for r in self._runs("guardsplat*") if self.is_main_run(r["decoder"])]
+        if not runs:
+            return
+        self.h("4b. GuardSplat (CVPR 2025): official embedding vs our port")
+        self.p("`guardsplat` on lego/ship = SH offsets learned by the official run_watermark.py and imported; "
+               "elsewhere and for `guardsplat@port` = our port of its embedding (same losses and defaults, "
+               "training cameras of the scene). Official-camera bit acc = GuardSplat's own 200 test poses "
+               "rendered with our renderer (should match the official evaluation log).\n")
+        rows = [[r["decoder"], r["scene"], r.get("embed_source", "port"), r.get("official_test_cams_bit_acc"),
+                 r["heldout"]["bit_acc"], r["heldout"].get("tpr@n16"), r["train_views"]["bit_acc"],
+                 r["embed_cost"]["psnr"], r.get("psnr_drop_vs_gt"), r.get("embed_seconds")] for r in runs]
+        self.p(table(["run", "scene", "embedding", "official-camera bit acc", "held-out bit acc", "TPR n=16",
+                      "train-view bit acc", "PSNR vs clean", "PSNR drop vs GT", "embed s"], rows))
+
     def l1_edits(self) -> None:
-        runs = [r for r in self._runs() if "@" not in r["decoder"]]
+        runs = [r for r in self._runs() if self.is_main_run(r["decoder"])]
         if not runs:
             return
         names_img = list(runs[0]["image_edits"])
@@ -256,7 +276,7 @@ class Report:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         import torch
-        files = [f for f in sorted((self.ctx.out / "runs").glob("*/*/*/heldout_probs.pt")) if "@" not in str(f)]
+        files = [f for f in sorted((self.ctx.out / "runs").glob("*/*/*/heldout_probs.pt")) if self.is_main_run(f.parts[-4])]
         if not files:
             return
         fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
@@ -277,7 +297,7 @@ class Report:
         fig.tight_layout(); fig.savefig(fig_dir / "error_analysis.png", dpi=150); plt.close(fig)
         self.h("9. Error analysis (held-out views)")
         self.p(table(["run", "mean bit acc", "worst view", "corr(dist, acc)", "#bits < 0.9"], rows))
-        self.p("\n![error analysis](figures/error_analysis.png)\n")
+        self.p(f"\n![error analysis]({self.fig_rel}/error_analysis.png)\n")
 
     def attack_figure(self, levels: list[dict], fig_dir: Path) -> None:
         if not levels:
@@ -296,7 +316,7 @@ class Report:
         ax.set_xlabel("PSNR drop vs ground truth (dB)"); ax.set_ylabel("held-out bit accuracy")
         ax.set_title("l3 quality-removal trade-off"); ax.legend(fontsize=6)
         fig.tight_layout(); fig.savefig(fig_dir / "l3_tradeoff.png", dpi=150); plt.close(fig)
-        self.p("\n![l3 trade-off](figures/l3_tradeoff.png)\n")
+        self.p(f"\n![l3 trade-off]({self.fig_rel}/l3_tradeoff.png)\n")
 
     def sanity_section(self) -> None:
         self.h("0. Sanity checks", 2)
@@ -311,10 +331,11 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
     ctx = make_context(args)
     out = Path(args.out)
-    fig_dir = out.parent / "figures"
+    fig_rel = "figures" if out.stem in ("initial_results", "h100_results") else f"figures/{out.stem}"
+    fig_dir = out.parent / fig_rel
     fig_dir.mkdir(parents=True, exist_ok=True)
-    r = Report(ctx)
-    r.reconstruction(); r.decoders(); r.calibration(); r.main_table(); r.l1_edits()
+    r = Report(ctx, fig_rel)
+    r.reconstruction(); r.decoders(); r.calibration(); r.main_table(); r.guardsplat(); r.l1_edits()
     levels = r.l3_attack(); r.attack_figure(levels, fig_dir)
     r.ablations(); r.camerapath(); r.error_analysis(fig_dir)
     body = "".join(r.parts)
