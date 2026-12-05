@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glasssplat"
+version = "0.1.0"
+description = "Decoding and removing watermarks in 3D Gaussian Splatting under white-box attack."
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "numpy",
+  "pillow",
+  "pyyaml",
+  "pandas",
+  "pyarrow",
+  "scipy",
+  "tqdm",
+  "matplotlib",
+  "huggingface_hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+glasssplat = "glasssplat.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
