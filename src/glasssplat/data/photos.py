@@ -43,6 +43,29 @@ def load_photo(path: Path, max_side: int, bg=(1.0, 1.0, 1.0)) -> np.ndarray:
     return np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
 
 
+class GPUCropSampler:
+    def __init__(self, paths: list[Path], device: torch.device, crop: int = 128, max_side: int = 400,
+                 min_scale: float = 0.35, seed: int = 0):
+        self.images = [torch.from_numpy(_load_photo_u8(p, max_side)).permute(2, 0, 1).to(device) for p in paths]
+        self.crop, self.min_scale = crop, min_scale
+        self.rng = np.random.default_rng(seed)
+
+    def sample(self, batch: int) -> torch.Tensor:
+        out = []
+        for _ in range(batch):
+            img = self.images[self.rng.integers(len(self.images))]
+            _, H, W = img.shape
+            side = int(min(H, W) * self.rng.uniform(self.min_scale, 1.0))
+            y = self.rng.integers(0, H - side + 1); x = self.rng.integers(0, W - side + 1)
+            patch = img[None, :, y:y + side, x:x + side].float() / 255.0
+            patch = torch.nn.functional.interpolate(patch, size=(self.crop, self.crop), mode="bilinear",
+                                                    antialias=True, align_corners=False)
+            if self.rng.random() < 0.5:
+                patch = patch.flip(-1)
+            out.append(patch)
+        return torch.cat(out).clamp_(0, 1)
+
+
 class CropDataset(Dataset):
     def __init__(self, paths: list[Path], crop: int = 128, max_side: int = 400,
                  min_scale: float = 0.35, length: int = 100_000, seed: int = 0):

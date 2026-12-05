@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from glasssplat.data.photos import CropDataset, scene_image_paths
+from glasssplat.data.photos import CropDataset, GPUCropSampler, scene_image_paths
 from glasssplat.metrics.bits import bit_accuracy, bit_log_loss
 from glasssplat.metrics.image import image_loss, psnr
 from glasssplat.utils.logging import RunLogger
@@ -90,10 +90,15 @@ def train_stage1(cfg: Stage1Config, data_root: Path, scenes: list[str], device: 
     decoder = build_decoder(cfg.decoder, bits=cfg.bits, input_size=cfg.crop, **cfg.decoder_kwargs).to(device)
     encoder = build_encoder(cfg, decoder).to(device)
     paths = [p for s in scenes for p in scene_image_paths(data_root, s)]
-    ds = CropDataset(paths, crop=cfg.crop, length=cfg.steps * cfg.batch_size, seed=cfg.seed)
-    loader = DataLoader(ds, batch_size=cfg.batch_size, num_workers=cfg.num_workers, drop_last=True)
+    if device.type == "cuda":   # crops cut on the GPU; the CPU path starves an H100
+        sampler = GPUCropSampler(paths, device, crop=cfg.crop, seed=cfg.seed)
+        batches = (sampler.sample(cfg.batch_size) for _ in range(cfg.steps))
+    else:
+        ds = CropDataset(paths, crop=cfg.crop, length=cfg.steps * cfg.batch_size, seed=cfg.seed)
+        batches = iter(DataLoader(ds, batch_size=cfg.batch_size, num_workers=cfg.num_workers, drop_last=True))
     val_paths = [p for s in (val_scenes or []) for p in scene_image_paths(data_root, s)[::4]]
-    val_ds = CropDataset(val_paths, crop=cfg.crop, length=256, seed=999) if val_paths else ds
+    val_ds = (CropDataset(val_paths, crop=cfg.crop, length=256, seed=999) if val_paths
+              else CropDataset(paths, crop=cfg.crop, length=256, seed=999))
     val_images = torch.stack([val_ds[i] for i in range(256)])
 
     distort = DistortionLayer(DistortionConfig.from_dict(cfg.distortions), seed=cfg.seed).to(device)
@@ -104,7 +109,7 @@ def train_stage1(cfg: Stage1Config, data_root: Path, scenes: list[str], device: 
     g = torch.Generator().manual_seed(cfg.seed)
     learn_encoder = not isinstance(encoder, SpreadSpectrumEmbedder)
 
-    for step, x in enumerate(itertools.islice(loader, cfg.steps)):
+    for step, x in enumerate(itertools.islice(batches, cfg.steps)):
         encoder.train(); decoder.train(); distort.train()
         if learn_encoder:
             a0, a1 = cfg.strength_anneal
