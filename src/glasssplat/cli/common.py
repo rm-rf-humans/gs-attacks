@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import torch
@@ -24,6 +24,7 @@ def base_parser(description: str) -> argparse.ArgumentParser:
 class Context:
     cfg: dict
     device: torch.device
+    _scenes: dict = field(default_factory=dict, repr=False)
 
     @property
     def data_root(self) -> Path:
@@ -58,7 +59,10 @@ class Context:
     def load_scene(self, scene: str) -> SceneData:
         if DATASET_OF[scene] != "nerf_synthetic":
             raise NotImplementedError("Mip-NeRF 360 scene reconstruction is not wired up yet")
-        return load_nerf_synthetic(self.data_root / "nerf_synthetic", scene, size=self.cfg.get("image_size", 256))
+        if scene not in self._scenes:   # several steps of one command reuse the same scene
+            self._scenes[scene] = load_nerf_synthetic(self.data_root / "nerf_synthetic", scene,
+                                                      size=self.cfg.get("image_size", 256))
+        return self._scenes[scene]
 
 
 def make_context(args: argparse.Namespace) -> Context:

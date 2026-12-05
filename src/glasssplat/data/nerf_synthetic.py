@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -38,15 +40,19 @@ def _load_rgba(path: Path, size: int | None, bg: np.ndarray) -> np.ndarray:
     return a[..., :3] * a[..., 3:] + bg * (1 - a[..., 3:])
 
 
-def load_split(root: Path, split: str, size: int | None, bg: np.ndarray) -> tuple[list[Camera], list[np.ndarray]]:
+def load_split(root: Path, split: str, size: int | None, bg: np.ndarray,
+               images: bool = True) -> tuple[list[Camera], list[np.ndarray]]:
     meta = json.loads((root / f"transforms_{split}.json").read_text())
-    cams, imgs = [], []
-    for fr in meta["frames"]:
-        path = root / (fr["file_path"].lstrip("./") + ".png")
-        img = _load_rgba(path, size, bg)
-        H, W = img.shape[:2]
-        cams.append(camera_from_fov(np.array(fr["transform_matrix"]), meta["camera_angle_x"], W, H, path.stem))
-        imgs.append(img)
+    paths = [root / (fr["file_path"].lstrip("./") + ".png") for fr in meta["frames"]]
+    if images:   # decoding + Lanczos resizing is ~150 ms a photo; PIL releases the GIL
+        with ThreadPoolExecutor(16) as ex:
+            imgs = list(ex.map(lambda p: _load_rgba(p, size, bg), paths))
+        H, W = imgs[0].shape[:2]
+    else:
+        imgs = []
+        W, H = (size, size) if size is not None else Image.open(paths[0]).size
+    cams = [camera_from_fov(np.array(fr["transform_matrix"]), meta["camera_angle_x"], W, H, path.stem)
+            for fr, path in zip(meta["frames"], paths)]
     return cams, imgs
 
 
@@ -55,10 +61,24 @@ def load_nerf_synthetic(root: str | Path, scene: str, size: int = 400,
                         background=(1.0, 1.0, 1.0)) -> SceneData:
     root = Path(root) / scene
     bg = np.asarray(background, dtype=np.float32)
+    cache = root / ".cache" / f"images_{size}_{'-'.join(splits)}_{'-'.join(f'{b:g}' for b in background)}.npy"
+    cached = cache.exists()
     cams, imgs = [], []
     for s in splits:
-        c, i = load_split(root, s, size, bg)
+        c, i = load_split(root, s, size, bg, images=not cached)
         cams += c; imgs += i
+    if cached:
+        images = np.load(cache)
+    else:
+        images = np.stack(imgs)
+        try:
+            cache.parent.mkdir(exist_ok=True)
+            tmp = cache.with_suffix(f".{os.getpid()}.tmp.npy")
+            np.save(tmp, images)
+            os.replace(tmp, cache)   # atomic: concurrent jobs never read a partial file
+        except OSError:
+            pass
+    assert len(images) == len(cams)
     centers = np.stack([c.center for c in cams])
-    return SceneData(scene, cams, np.stack(imgs), heldout_mask(len(cams)), tuple(background),
+    return SceneData(scene, cams, images, heldout_mask(len(cams)), tuple(background),
                      float(np.linalg.norm(centers, axis=1).mean()), {"source": "nerf_synthetic"})
