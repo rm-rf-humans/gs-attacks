@@ -1,0 +1,12 @@
+_base_: initial.yaml
+
+out_root: outputs_h100
+
+tune_lambda:
+  budget_ref: clean
+  min_psnr_vs_clean: 42
+  grid: [2, 3, 4, 5, 6, 8, 10, 15, 30]
+
+experiments:
+  messages: [0, 1]
+  seeds: [0, 1]

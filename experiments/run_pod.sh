@@ -2,24 +2,30 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 G=".venv/bin/python -m glasssplat.cli.main"
-CFG="--config configs/initial.yaml $*"
+CONFIG=${CONFIG:-configs/initial.yaml}
+CFG="--config $CONFIG $*"
+GRID=$(.venv/bin/python -c "from glasssplat.utils.config import load_config; import sys; \
+print(' '.join(f'{x:g}' for x in load_config('$CONFIG', [a for a in sys.argv[1:] if a not in ('-s', '--set')])['tune_lambda']['grid']))" "$@")
 TEST_SCENES=(lego ship)
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-16} MKL_NUM_THREADS=${MKL_NUM_THREADS:-16}
-mkdir -p logs; : > logs/FAILED
+LOG=logs/$(basename "$CONFIG" .yaml)
+mkdir -p "$LOG"; : > "$LOG/FAILED"
 
 run() {
   local gpu=$1 job=$2; shift 2
   echo "$(date +%T) start  $job (gpu$gpu)"
-  if CUDA_VISIBLE_DEVICES=$gpu $G "$@" >> "logs/$job.log" 2>&1; then
+  if CUDA_VISIBLE_DEVICES=$gpu $G "$@" >> "$LOG/$job.log" 2>&1; then
     echo "$(date +%T) done   $job"
   else
-    echo "$(date +%T) FAILED $job (logs/$job.log)"; echo "$job" >> logs/FAILED
+    echo "$(date +%T) FAILED $job ($LOG/$job.log)"; echo "$job" >> "$LOG/FAILED"
   fi
 }
 
 chain() {
-  local gpu=$1 d=$2 s a
+  local gpu=$1 d=$2 s a l
   run "$gpu" "calibrate_$d" calibrate $CFG --decoders "$d"
+  for l in $GRID; do run "$gpu" "tune_lambda_${d}_$l" tune-lambda $CFG --decoders "$d" --lams "$l" & done
+  wait
   run "$gpu" "tune_lambda_$d" tune-lambda $CFG --decoders "$d"
   for s in "${TEST_SCENES[@]}"; do run "$gpu" "embed_${d}_$s" embed $CFG --decoders "$d" --scenes "$s" & done
   if [[ $d == vit ]]; then
@@ -54,5 +60,5 @@ chain 1 vit &
 wait
 
 run 1 paths paths $CFG
-$G report $CFG --out results/initial_results.md
-echo "failed jobs: $(wc -l < logs/FAILED)"
+$G report $CFG --out "results/$(basename "$CONFIG" .yaml)_results.md"
+echo "failed jobs: $(wc -l < "$LOG/FAILED")"

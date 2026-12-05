@@ -107,15 +107,22 @@ class Report:
             f = self.ctx.decoder_dir(name) / "embed_lambda.json"
             if f.exists():
                 t = read_json(f)
-                lam_rows += [[name, r["lam"], r["drop"], r["bce"], r["bit_acc"], r["lam"] == t["lam"]] for r in t["sweep"]]
+                lam_rows += [[name, r["lam"], r["drop"], r.get("psnr_vs_clean", float("nan")), r["bce"], r["bit_acc"],
+                              r["lam"] == t["lam"]] for r in t["sweep"]]
+                ref = t.get("budget_ref", "gt")
+                budget = t.get("budget", t.get("budget_db"))
         if lam_rows:
-            self.h("3b. Tuning lambda on the validation scene (budget: embedding costs <= 0.5 dB vs ground truth)")
-            self.p(table(["decoder", "λ", "PSNR drop", "held-out BCE", "held-out bit acc", "chosen"], lam_rows))
+            what = (f"PSNR of marked vs clean renders >= {budget:g} dB" if ref == "clean"
+                    else f"embedding costs <= {budget:g} dB vs ground truth")
+            self.h(f"3b. Tuning lambda on the validation scene (budget: {what})")
+            self.p(table(["decoder", "λ", "PSNR drop vs GT", "PSNR vs clean", "held-out BCE", "held-out bit acc",
+                          "chosen"], lam_rows))
         by_dec = defaultdict(list)
         for r in runs:
             by_dec[r["decoder"]].append(r)
             h = r["heldout"]
-            rows.append([r["decoder"], r["scene"], r.get("psnr_drop_vs_gt"), r["heldout"]["bce"], h["bit_acc"],
+            rows.append([r["decoder"], r["scene"], r.get("psnr_drop_vs_gt"), r["embed_cost"]["psnr"],
+                         r["heldout"]["bce"], h["bit_acc"],
                          h.get("tpr@n1"), h.get("tpr@n4"), h.get("tpr@n16"), r["train_views"]["bit_acc"],
                          r["unmarked"]["bce"], r["unmarked"]["bit_acc"], r["unmarked"].get("tpr@n1")])
             self.check(f"{r['decoder']}/{r['scene']}: beats ln2 on marked held-out views",
@@ -125,7 +132,7 @@ class Report:
         self.h("4. Decoding on held-out views of marked test scenes (Q1)")
         self.p("Embedding cost is the PSNR drop vs ground truth on held-out views. BCE is the primary metric (lower is better); "
                "TPR at FPR 1e-3 with n-view majority pooling.\n")
-        self.p(table(["decoder", "scene", "PSNR drop (dB)", "BCE", "bit acc", "TPR n=1", "TPR n=4", "TPR n=16",
+        self.p(table(["decoder", "scene", "PSNR drop vs GT (dB)", "PSNR vs clean (dB)", "BCE", "bit acc", "TPR n=1", "TPR n=4", "TPR n=16",
                       "bit acc (train views)", "unmarked BCE", "unmarked bit acc", "unmarked TPR n=1"], rows))
         summ = [[d, mean_std([r.get("psnr_drop_vs_gt") for r in rs]), mean_std([r["heldout"]["bce"] for r in rs]),
                  mean_std([r["heldout"]["bit_acc"] for r in rs]), mean_std([r["heldout"].get("tpr@n16") for r in rs])]
