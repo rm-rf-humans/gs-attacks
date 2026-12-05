@@ -11,6 +11,11 @@ export OMP_NUM_THREADS=${OMP_NUM_THREADS:-16} MKL_NUM_THREADS=${MKL_NUM_THREADS:
 LOG=logs/$(basename "$CONFIG" .yaml)
 mkdir -p "$LOG"; : > "$LOG/FAILED"
 
+if [[ ${USE_MPS:-1} == 1 ]] && command -v nvidia-cuda-mps-control >/dev/null \
+   && [[ -z $(nvidia-smi --query-compute-apps=pid --format=csv,noheader) ]]; then
+  nvidia-cuda-mps-control -d && trap 'echo quit | nvidia-cuda-mps-control' EXIT && echo "MPS on"
+fi
+
 run() {
   local gpu=$1 job=$2; shift 2
   echo "$(date +%T) start  $job (gpu$gpu)"
