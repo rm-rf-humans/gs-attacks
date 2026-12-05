@@ -160,37 +160,44 @@ class Report:
         for f in sorted((self.ctx.out / "runs").glob("*/*/*/attack_metrics.json")):
             a = read_json(f)
             for lv in a["levels"]:
-                all_levels.append({**lv, "decoder": a["decoder"], "scene": a["scene"]})
+                all_levels.append({**lv, "decoder": a["decoder"], "scene": a["scene"],
+                                   "marked_detected": a.get("marked_detected_pooled_all", True)})
                 h = lv["heldout"]
                 rows.append([a["decoder"], a["scene"], lv["lam_a"], lv["psnr_drop"], h["bce"], h["bit_acc"],
-                             lv["train_views"]["bit_acc"], lv["view_gap"], h.get("tpr@n1"), h.get("tpr@n16"),
-                             lv["removed"], lv["js_to_null"], lv["cost_ratio"]])
+                             lv["train_views"]["bit_acc"], lv.get("target_bit_acc_heldout", float("nan")),
+                             lv["view_gap"], h.get("tpr@n1"), h.get("tpr@n16"),
+                             a.get("marked_detected_pooled_all", "?"), lv["removed"], lv["js_to_null"], lv["cost_ratio"]])
         if not rows:
             return []
         self.h("6. Level l3: white-box removal (Q2, Q3)")
         self.p("PSNR drop is against ground-truth photos on held-out views, relative to the marked scene. "
-               "Removed = pooled majority over all held-out views falls below τ₁₆. JS = Jensen–Shannon "
+               "Target acc = bit accuracy against the attacker's target m' (half of the read bits flipped). "
+               "Detected before = the marked scene passes the pooled test over all held-out views; "
+               "removed = it did and the attacked scene does not. JS = Jensen–Shannon "
                "divergence (base 2) between matching-bit histograms of the attacked scene (random poses) and the null set. "
                "Cost = attack time / reconstruction time.\n")
         self.p(table(["decoder", "scene", "λ_a", "PSNR drop", "BCE", "bit acc held-out", "bit acc train",
-                      "view gap", "TPR n=1", "TPR n=16", "removed", "JS to null", "cost"], rows))
+                      "target acc held-out", "view gap", "TPR n=1", "TPR n=16", "detected before", "removed",
+                      "JS to null", "cost"], rows))
         budgets = self.ctx.cfg["eval"]["budgets_db"]
         rsr = []
         for d in sorted({lv["decoder"] for lv in all_levels}):
             row = [d]
             for b in budgets:
-                scenes = sorted({lv["scene"] for lv in all_levels if lv["decoder"] == d})
+                scenes = sorted({lv["scene"] for lv in all_levels if lv["decoder"] == d and lv["marked_detected"]})
                 ok = [any(lv["removed"] and lv["psnr_drop"] <= b for lv in all_levels
                           if lv["decoder"] == d and lv["scene"] == s) for s in scenes]
-                row.append(f"{np.mean(ok):.2f} ({sum(ok)}/{len(ok)})")
+                row.append(f"{np.mean(ok):.2f} ({sum(ok)}/{len(ok)})" if ok else "n/a (0 detectable)")
             rsr.append(row)
-        self.p("\nRemoval success rate at a quality budget (fraction of attacked scenes with at least one "
-               "attack strength that removes the mark within the budget):\n")
+        self.p("\nRemoval success rate at a quality budget (among marked scenes that were detected before the "
+               "attack: fraction with at least one attack strength that removes the mark within the budget):\n")
         self.p(table(["decoder"] + [f"≤ {b} dB" for b in budgets], rsr))
         for lv in all_levels:
             if lv["lam_a"] == 0:
-                self.check(f"{lv['decoder']}/{lv['scene']}: unconstrained l3 reaches chance on train views",
-                           lv["train_views"]["bit_acc"] < 0.7, f"train-view bit acc {lv['train_views']['bit_acc']:.3f}")
+                tgt = lv.get("target_bit_acc_train", float("nan"))
+                self.check(f"{lv['decoder']}/{lv['scene']}: unconstrained l3 reaches its target on train views",
+                           tgt >= 0.9, f"target bit acc (train views) {tgt:.3f}, owner-message bit acc "
+                           f"{lv['train_views']['bit_acc']:.3f}")
         return all_levels
 
     def ablations(self) -> None:

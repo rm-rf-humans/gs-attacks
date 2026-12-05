@@ -38,7 +38,9 @@ def whitebox_attack(marked: GaussianModel, scene: SceneData, decoder: WatermarkD
                     device, logger: RunLogger | None = None) -> tuple[GaussianModel, dict]:
     m_hat = read_message(marked, scene, decoder, device)
     g = torch.Generator().manual_seed(50_000 + cfg.seed)
-    m_prime = torch.randint(0, 2, m_hat.shape, generator=g).float()
+    flip = torch.randperm(m_hat.numel(), generator=g)[: m_hat.numel() // 2]
+    m_prime = m_hat.clone()
+    m_prime[flip] = 1 - m_prime[flip]
     train_idx = scene.train_idx
     reference = render_many(marked, [scene.cameras[i] for i in train_idx], background=scene.background)
     ecfg = EmbedConfig(steps=cfg.steps, lr=cfg.lr, params=cfg.params, distortion=False,

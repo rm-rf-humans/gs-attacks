@@ -63,10 +63,12 @@ def run_attack(ctx: Context, decoder_name: str, scene: str, msg: int, seed: int,
     gt_held = torch.from_numpy(data.images[data.heldout_idx]).permute(0, 3, 1, 2)
     bg = data.background
     marked_psnr = float(psnr(render_many(marked, held, background=bg), gt_held).mean())
+    marked_detected = pooled_all_views_detected(decode_cameras(marked, held, dec, ctx.device, bg), message, taus[16])
 
     log = RunLogger(run_dir / "attack", {"attack": a, "decoder": decoder_name, "scene": scene})
     results = {"decoder": decoder_name, "scene": scene, "message_id": msg, "seed": seed,
-               "marked_psnr_vs_gt": marked_psnr, "recon_seconds": recon_seconds, "levels": []}
+               "marked_psnr_vs_gt": marked_psnr,
+               "marked_detected_pooled_all": marked_detected, "recon_seconds": recon_seconds, "levels": []}
     for lam in a["lam_a"]:
         cfg = WhiteBoxConfig.from_dict({**a, "lam_a": float(lam), "seed": seed})
         t0 = time.time()
@@ -86,11 +88,13 @@ def run_attack(ctx: Context, decoder_name: str, scene: str, msg: int, seed: int,
             "view_gap": train_s["bit_acc"] - held_s["bit_acc"],
             "read_message_correct": float((info["m_hat"] == message).float().mean()),
             "target_bit_acc_heldout": float(((probs_held > 0.5).float() == info["m_prime"]).float().mean()),
+            "target_bit_acc_train": float(((probs_train > 0.5).float() == info["m_prime"]).float().mean()),
+            "target_agreement_with_m": float((info["m_prime"] == message).float().mean()),
             "detected_pooled_all": pooled_all_views_detected(probs_held, message, taus[16]),
             "js_to_null": js_divergence(hist + 1e-9, null_hist + 1e-9),
             "random_pose_bit_acc": summarise(probs_rand, message, taus, seed)["bit_acc"],
         }
-        level["removed"] = not level["detected_pooled_all"]
+        level["removed"] = marked_detected and not level["detected_pooled_all"]   # only a detectable mark can be removed
         results["levels"].append(level)
         print(f"[attack] {decoder_name}/{scene} lam_a={lam:g}: PSNR drop {level['psnr_drop']:.2f} dB, "
               f"BA held {held_s['bit_acc']:.3f} train {train_s['bit_acc']:.3f}, removed={level['removed']}")
