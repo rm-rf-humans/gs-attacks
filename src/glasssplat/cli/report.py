@@ -242,12 +242,15 @@ class Report:
         runs = [r for r in self._runs("*@ablate-*")]
         if not runs:
             return
+        nan = {"bit_acc": float("nan")}
         rows = [[r["decoder"].split("@ablate-")[1], r["decoder"].split("@")[0], r["scene"], r["embed_cost"]["psnr"],
-                 r["heldout"]["bce"], r["heldout"]["bit_acc"], r["heldout"].get("tpr@n16"),
-                 r["image_edits"]["jpeg50"]["bit_acc"], r["image_edits"]["crop50"]["bit_acc"]] for r in runs]
-        self.h("7. Representation ablations (validation scene, one factor at a time)")
-        self.p(table(["variant", "decoder", "scene", "embed PSNR", "BCE", "bit acc", "TPR n=16",
-                      "bit acc JPEG50", "bit acc crop50"], rows))
+                 r["heldout"]["bce"], r["heldout"]["bit_acc"], r["heldout"].get("tpr@n16"), r["train_views"]["bit_acc"],
+                 r.get("image_edits", {}).get("jpeg50", nan)["bit_acc"],
+                 r.get("image_edits", {}).get("crop50", nan)["bit_acc"]] for r in runs]
+        self.h("7. Ablations (one factor at a time; base/params_all/no_distortion/views1 on the validation scenes, "
+               "pose-jitter and shift-EOT embedding on test scenes, see experiment log O7)")
+        self.p(table(["variant", "decoder", "scene", "PSNR vs clean", "BCE", "held-out bit acc", "TPR n=16",
+                      "embedding-view bit acc", "bit acc JPEG50", "bit acc crop50"], rows))
 
     def camerapath(self) -> None:
         f = self.ctx.out / "camerapath" / "default" / "metrics.json"
