@@ -26,6 +26,17 @@ experiments/run_final.sh
 
 Settings are in `configs/final.yaml`. Raw results go to `outputs_final/`, the summary tables to `results/final_results.md`. Finished steps are skipped when a script is restarted.
 
+The figures and tables of the report are then made with:
+
+```bash
+.venv/bin/python experiments/figures_render.py --config configs/final.yaml
+.venv/bin/python experiments/figures_analysis.py --config configs/final.yaml
+.venv/bin/python experiments/figures_charts.py
+.venv/bin/python experiments/report_numbers.py
+```
+
+The report is in `report/report.pdf` and the slides are in `presentation/slides.pdf`.
+
 ## Results
 
 Share of message bits read from held-out cameras, as the mean over 2 scenes, 2 messages and 2 seeds. Guessing gives 50%.
