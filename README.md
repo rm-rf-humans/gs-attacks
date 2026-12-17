@@ -26,9 +26,11 @@ experiments/run_final.sh
 
 Settings are in `configs/final.yaml`. Raw results go to `outputs_final/`, the summary tables to `results/final_results.md`. Finished steps are skipped when a script is restarted.
 
-The figures and tables of the report are then made with:
+The tests with fewer embedding or attack cameras, and then the figures and tables of the report, are made with:
 
 ```bash
+.venv/bin/python experiments/extras.py --config configs/final.yaml --study density
+.venv/bin/python experiments/extras.py --config configs/final.yaml --study budget
 .venv/bin/python experiments/figures_render.py --config configs/final.yaml
 .venv/bin/python experiments/figures_analysis.py --config configs/final.yaml
 .venv/bin/python experiments/figures_charts.py
@@ -46,6 +48,8 @@ Share of message bits read from held-out cameras, as the mean over 2 scenes, 2 m
 | Spread spectrum | 54% | 50% |
 | CNN | 66% | 52% |
 | ViT | 77% | 52% |
+
+The white-box attack removed all 8 marks that could be detected, for 0.1 to 0.7 dB of PSNR. It has to cover the scene from many cameras: attacks from 64 of 350 cameras leave the ViT mark detectable.
 
 ## Layout
 
