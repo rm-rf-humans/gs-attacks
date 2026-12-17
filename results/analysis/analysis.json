@@ -1,0 +1,217 @@
+{
+ "stage1": {
+  "bit_acc": 1.0
+ },
+ "grid": {
+  "lego_spread_spectrum_marked": {
+   "psnr": 50.10697093015953,
+   "bit_acc": 0.4375
+  },
+  "lego_spread_spectrum_attacked": {
+   "psnr": 32.1202705927458,
+   "bit_acc": 0.4375
+  },
+  "lego_cnn_marked": {
+   "psnr": 42.2673071721161,
+   "bit_acc": 0.75
+  },
+  "lego_cnn_attacked": {
+   "psnr": 40.595620394630025,
+   "bit_acc": 0.625
+  },
+  "lego_vit_marked": {
+   "psnr": 41.96571525234585,
+   "bit_acc": 0.96875
+  },
+  "lego_vit_attacked": {
+   "psnr": 39.97392273280158,
+   "bit_acc": 0.5
+  },
+  "ship_spread_spectrum_marked": {
+   "psnr": 49.822596346627634,
+   "bit_acc": 0.53125
+  },
+  "ship_spread_spectrum_attacked": {
+   "psnr": 33.215946557564784,
+   "bit_acc": 0.53125
+  },
+  "ship_cnn_marked": {
+   "psnr": 42.249783388042836,
+   "bit_acc": 0.71875
+  },
+  "ship_cnn_attacked": {
+   "psnr": 40.962637114010704,
+   "bit_acc": 0.46875
+  },
+  "ship_vit_marked": {
+   "psnr": 44.175798896048335,
+   "bit_acc": 0.8125
+  },
+  "ship_vit_attacked": {
+   "psnr": 43.11234243011355,
+   "bit_acc": 0.65625
+  },
+  "garden_spread_spectrum_marked": {
+   "psnr": 45.28007778679072,
+   "bit_acc": 0.4375
+  },
+  "garden_spread_spectrum_attacked": {
+   "psnr": 38.6371494869855,
+   "bit_acc": 0.4375
+  },
+  "garden_cnn_marked": {
+   "psnr": 41.43664661500044,
+   "bit_acc": 0.71875
+  },
+  "garden_cnn_attacked": {
+   "psnr": 41.11430581854627,
+   "bit_acc": 0.59375
+  },
+  "garden_vit_marked": {
+   "psnr": 42.78671934394953,
+   "bit_acc": 0.5625
+  },
+  "garden_vit_attacked": {
+   "psnr": 42.33547947055007,
+   "bit_acc": 0.5
+  },
+  "room_spread_spectrum_marked": {
+   "psnr": 47.70447550790686,
+   "bit_acc": 0.59375
+  },
+  "room_spread_spectrum_attacked": {
+   "psnr": 33.46033674528873,
+   "bit_acc": 0.5625
+  },
+  "room_cnn_marked": {
+   "psnr": 42.842131689352314,
+   "bit_acc": 0.53125
+  },
+  "room_cnn_attacked": {
+   "psnr": 41.82162263627955,
+   "bit_acc": 0.53125
+  },
+  "room_vit_marked": {
+   "psnr": 42.58765014891928,
+   "bit_acc": 0.375
+  },
+  "room_vit_attacked": {
+   "psnr": 41.537179211920275,
+   "bit_acc": 0.4375
+  }
+ },
+ "progress": {
+  "vit/lego": [
+   {
+    "steps": 0,
+    "owner": 0.771875,
+    "target": null,
+    "psnr_vs_marked": null
+   },
+   {
+    "steps": 10,
+    "owner": 0.749375,
+    "target": 0.510625,
+    "psnr_vs_marked": 51.619001002452734
+   },
+   {
+    "steps": 25,
+    "owner": 0.7125,
+    "target": 0.52875,
+    "psnr_vs_marked": 47.486623083737676
+   },
+   {
+    "steps": 50,
+    "owner": 0.680625,
+    "target": 0.541875,
+    "psnr_vs_marked": 44.961839211122125
+   },
+   {
+    "steps": 100,
+    "owner": 0.653125,
+    "target": 0.566875,
+    "psnr_vs_marked": 44.55708189919886
+   },
+   {
+    "steps": 200,
+    "owner": 0.645,
+    "target": 0.59875,
+    "psnr_vs_marked": 45.417910289321696
+   },
+   {
+    "steps": 400,
+    "owner": 0.605625,
+    "target": 0.671875,
+    "psnr_vs_marked": 43.21959618357419
+   },
+   {
+    "steps": 700,
+    "owner": 0.5575,
+    "target": 0.73125,
+    "psnr_vs_marked": 41.51537523586286
+   },
+   {
+    "steps": 1000,
+    "owner": 0.556875,
+    "target": 0.739375,
+    "psnr_vs_marked": 40.89089582236785
+   }
+  ],
+  "cnn/lego": [
+   {
+    "steps": 0,
+    "owner": 0.720625,
+    "target": null,
+    "psnr_vs_marked": null
+   },
+   {
+    "steps": 10,
+    "owner": 0.714375,
+    "target": 0.520625,
+    "psnr_vs_marked": 53.36166041605967
+   },
+   {
+    "steps": 25,
+    "owner": 0.6975,
+    "target": 0.55375,
+    "psnr_vs_marked": 50.9714712131058
+   },
+   {
+    "steps": 50,
+    "owner": 0.67625,
+    "target": 0.58,
+    "psnr_vs_marked": 48.555870798005174
+   },
+   {
+    "steps": 100,
+    "owner": 0.6575,
+    "target": 0.6175,
+    "psnr_vs_marked": 46.820405871357025
+   },
+   {
+    "steps": 200,
+    "owner": 0.615625,
+    "target": 0.648125,
+    "psnr_vs_marked": 45.71463941925547
+   },
+   {
+    "steps": 400,
+    "owner": 0.585,
+    "target": 0.69875,
+    "psnr_vs_marked": 44.32049286034123
+   },
+   {
+    "steps": 700,
+    "owner": 0.56125,
+    "target": 0.71375,
+    "psnr_vs_marked": 43.310244916593625
+   },
+   {
+    "steps": 1000,
+    "owner": 0.550625,
+    "target": 0.730625,
+    "psnr_vs_marked": 42.621052425536526
+   }
+  ]
+ }
+}
