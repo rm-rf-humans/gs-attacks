@@ -1,0 +1,6 @@
+density cnn ship {'views': 350, 'distance': 0.05216212037514523} 0.691 0.904 42.3
+density cnn ship {'views': 175, 'distance': 0.05721866863183733} 0.679 0.922 42.7
+density cnn ship {'views': 88, 'distance': 0.08561938230495764} 0.666 0.951 43.3
+density cnn ship {'views': 44, 'distance': 0.12262072344711343} 0.621 0.969 43.8
+density cnn ship {'views': 22, 'distance': 0.18611948547788507} 0.606 0.969 44.1
+density cnn ship {'views': 11, 'distance': 0.28571094381435724} 0.583 0.969 44.2

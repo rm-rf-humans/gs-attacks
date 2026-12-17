@@ -1,0 +1,4 @@
+[paths] vit/lego: frame BA 0.563 vs held-out 0.772; path detection 0.05; coverage 0.29 vs 0.29
+[paths] vit/ship: frame BA 0.581 vs held-out 0.836; path detection 0.20; coverage 0.41 vs 0.46
+[paths] vit/garden: frame BA 0.529 vs held-out 0.522; path detection 0.00; coverage 0.97 vs 0.97
+[paths] vit/room: frame BA 0.526 vs held-out 0.514; path detection 0.00; coverage 0.97 vs 0.98

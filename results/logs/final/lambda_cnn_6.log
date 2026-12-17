@@ -1,0 +1,23 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=8.22  embed_bce=0.6732  embed_fid=0  embed_bit_acc=0.5898
+[m0_s0] step 100  time=21.41  embed_bce=0.6137  embed_fid=0.003889  embed_bit_acc=0.668
+[m0_s0] step 200  time=33.77  embed_bce=0.5392  embed_fid=0.00606  embed_bit_acc=0.7734
+[m0_s0] step 300  time=46.57  embed_bce=0.5374  embed_fid=0.006617  embed_bit_acc=0.75
+[m0_s0] step 400  time=58.78  embed_bce=0.4723  embed_fid=0.006973  embed_bit_acc=0.8398
+[m0_s0] step 500  time=71.18  embed_bce=0.4309  embed_fid=0.008422  embed_bit_acc=0.8789
+[m0_s0] step 600  time=83.63  embed_bce=0.4086  embed_fid=0.009057  embed_bit_acc=0.875
+[m0_s0] step 700  time=95.72  embed_bce=0.484  embed_fid=0.008436  embed_bit_acc=0.8086
+[m0_s0] step 799  time=108.1  embed_bce=0.4194  embed_fid=0.007738  embed_bit_acc=0.8984
+[embed] cnn@lam6/hotdog: drop 2.83 dB, held-out BA 0.698 BCE 0.584
+[m0_s0] step 0  time=2.08  embed_bce=0.6878  embed_fid=0  embed_bit_acc=0.5352
+[m0_s0] step 100  time=12.17  embed_bce=0.5572  embed_fid=0.0119  embed_bit_acc=0.6836
+[m0_s0] step 200  time=29.79  embed_bce=0.4379  embed_fid=0.01563  embed_bit_acc=0.7969
+[m0_s0] step 300  time=54.19  embed_bce=0.3902  embed_fid=0.01714  embed_bit_acc=0.8086
+[m0_s0] step 400  time=69.49  embed_bce=0.4618  embed_fid=0.0183  embed_bit_acc=0.7539
+[m0_s0] step 500  time=86.22  embed_bce=0.2067  embed_fid=0.01863  embed_bit_acc=0.957
+[m0_s0] step 600  time=102.6  embed_bce=0.275  embed_fid=0.01826  embed_bit_acc=0.9023
+[m0_s0] step 700  time=118.4  embed_bce=0.2591  embed_fid=0.01917  embed_bit_acc=0.8945
+[m0_s0] step 799  time=134.2  embed_bce=0.2822  embed_fid=0.01851  embed_bit_acc=0.9258
+[embed] cnn@lam6/bonsai: drop 1.27 dB, held-out BA 0.579 BCE 0.693

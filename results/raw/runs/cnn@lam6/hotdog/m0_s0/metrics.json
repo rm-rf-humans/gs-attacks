@@ -1,0 +1,65 @@
+{
+  "decoder": "cnn@lam6",
+  "scene": "hotdog",
+  "message_id": 0,
+  "seed": 0,
+  "tau": {
+    "1": 26,
+    "4": 26,
+    "16": 26
+  },
+  "embed_seconds": 108.2386794090271,
+  "embed_cfg": {
+    "steps": 800,
+    "lr": 0.005,
+    "lr_geometry_scale": 0.1,
+    "params": "colour",
+    "distortion": true,
+    "views_per_step": 8,
+    "lam": 6.0,
+    "delta_reg": 0.0,
+    "pose_jitter_deg": 0.0,
+    "pose_jitter_shift": 0.0,
+    "shift_eot_px": 0.0,
+    "distortions": null,
+    "log_every": 100,
+    "seed": 0
+  },
+  "embed_cost": {
+    "psnr": 40.00302505493164,
+    "ssim": 0.99462890625
+  },
+  "marked_vs_gt": {
+    "psnr": 36.433956146240234,
+    "ssim": 0.9838750958442688
+  },
+  "clean_vs_gt": {
+    "psnr": 39.266483306884766,
+    "ssim": 0.9888913035392761
+  },
+  "heldout": {
+    "bce": 0.5838585314000397,
+    "bit_acc": 0.6975,
+    "tpr@n1": 0.18,
+    "tpr@n4": 0.53,
+    "tpr@n16": 0.72,
+    "mean_match": 22.31999969482422
+  },
+  "train_views": {
+    "bce": 0.3860778046775195,
+    "bit_acc": 0.8934659090909091,
+    "tpr@n1": 0.9659090909090909,
+    "tpr@n4": 1.0,
+    "tpr@n16": 1.0,
+    "mean_match": 28.590909957885742
+  },
+  "unmarked": {
+    "bce": 0.6861449271969922,
+    "bit_acc": 0.544375,
+    "tpr@n1": 0.0,
+    "tpr@n4": 0.0,
+    "tpr@n16": 0.0,
+    "mean_match": 17.420000076293945
+  },
+  "psnr_drop_vs_gt": 2.8325271606445312
+}

@@ -1,0 +1,5 @@
+budget cnn ship {'views': 1} 0.697 0.438 37.6
+budget cnn ship {'views': 4} 0.686 0.445 40.3
+budget cnn ship {'views': 16} 0.677 0.465 40.9
+budget cnn ship {'views': 64} 0.628 0.469 41.1
+budget cnn ship {'views': 350} 0.511 0.485 40.6

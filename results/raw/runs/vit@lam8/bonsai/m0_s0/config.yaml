@@ -1,0 +1,19 @@
+decoder: vit
+scene: bonsai
+message: '01101010111001001100110011011100'
+seed: 0
+embed:
+  steps: 800
+  lr: 0.005
+  lr_geometry_scale: 0.1
+  params: colour
+  distortion: true
+  views_per_step: 8
+  lam: 8.0
+  delta_reg: 0.0
+  pose_jitter_deg: 0.0
+  pose_jitter_shift: 0.0
+  shift_eot_px: 0.0
+  distortions: null
+  log_every: 100
+  seed: 0

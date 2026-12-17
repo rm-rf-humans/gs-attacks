@@ -1,0 +1,6 @@
+pip exit 0
+gsplat exit 1
+dl_nerf exit 0
+dl_mip exit 0
+setup_3dgs exit 0
+ALLBOOT

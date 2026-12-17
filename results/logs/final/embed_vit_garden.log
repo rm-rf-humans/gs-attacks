@@ -1,0 +1,43 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=3.97  embed_bce=0.706  embed_fid=0  embed_bit_acc=0.5273
+[m0_s0] step 100  time=30.15  embed_bce=0.6041  embed_fid=0.01019  embed_bit_acc=0.6758
+[m0_s0] step 200  time=55.94  embed_bce=0.2823  embed_fid=0.01051  embed_bit_acc=0.8359
+[m0_s0] step 300  time=82.57  embed_bce=0.4394  embed_fid=0.009967  embed_bit_acc=0.7266
+[m0_s0] step 400  time=107.9  embed_bce=0.2727  embed_fid=0.01187  embed_bit_acc=0.8672
+[m0_s0] step 500  time=134  embed_bce=0.3674  embed_fid=0.01029  embed_bit_acc=0.8125
+[m0_s0] step 600  time=153.6  embed_bce=0.4331  embed_fid=0.007398  embed_bit_acc=0.668
+[m0_s0] step 700  time=170.2  embed_bce=0.1827  embed_fid=0.008105  embed_bit_acc=0.9102
+[m0_s0] step 799  time=190  embed_bce=0.3404  embed_fid=0.01056  embed_bit_acc=0.8281
+[embed] vit/garden/m0_s0: cost PSNR 41.45 dB, held-out BA 0.522 BCE 0.709 TPR@1 0.00
+[m0_s1] step 0  time=1.01  embed_bce=0.6955  embed_fid=0  embed_bit_acc=0.5508
+[m0_s1] step 100  time=18.3  embed_bce=0.5011  embed_fid=0.008909  embed_bit_acc=0.7148
+[m0_s1] step 200  time=43.08  embed_bce=0.535  embed_fid=0.009485  embed_bit_acc=0.7617
+[m0_s1] step 300  time=69.35  embed_bce=0.2276  embed_fid=0.009346  embed_bit_acc=0.9102
+[m0_s1] step 400  time=92.06  embed_bce=0.2625  embed_fid=0.009204  embed_bit_acc=0.8789
+[m0_s1] step 500  time=109.1  embed_bce=0.1451  embed_fid=0.01073  embed_bit_acc=0.9297
+[m0_s1] step 600  time=129.6  embed_bce=0.1844  embed_fid=0.00834  embed_bit_acc=0.9219
+[m0_s1] step 700  time=154.6  embed_bce=0.2219  embed_fid=0.01087  embed_bit_acc=0.9531
+[m0_s1] step 799  time=180.2  embed_bce=0.2651  embed_fid=0.008865  embed_bit_acc=0.8398
+[embed] vit/garden/m0_s1: cost PSNR 42.54 dB, held-out BA 0.534 BCE 0.727 TPR@1 0.04
+[m1_s0] step 0  time=1.23  embed_bce=0.7034  embed_fid=0  embed_bit_acc=0.5195
+[m1_s0] step 100  time=17.65  embed_bce=0.5908  embed_fid=0.007758  embed_bit_acc=0.6719
+[m1_s0] step 200  time=35.3  embed_bce=0.3677  embed_fid=0.01013  embed_bit_acc=0.8164
+[m1_s0] step 300  time=54.05  embed_bce=0.6408  embed_fid=0.009843  embed_bit_acc=0.6953
+[m1_s0] step 400  time=74.22  embed_bce=0.2746  embed_fid=0.01301  embed_bit_acc=0.8281
+[m1_s0] step 500  time=94.88  embed_bce=0.3624  embed_fid=0.01242  embed_bit_acc=0.8008
+[m1_s0] step 600  time=121.2  embed_bce=0.4402  embed_fid=0.01167  embed_bit_acc=0.6953
+[m1_s0] step 700  time=146.7  embed_bce=0.2048  embed_fid=0.01015  embed_bit_acc=0.8828
+[m1_s0] step 799  time=172.2  embed_bce=0.2873  embed_fid=0.008801  embed_bit_acc=0.8281
+[embed] vit/garden/m1_s0: cost PSNR 42.34 dB, held-out BA 0.521 BCE 0.698 TPR@1 0.00
+[m1_s1] step 0  time=1.16  embed_bce=0.7147  embed_fid=0  embed_bit_acc=0.4883
+[m1_s1] step 100  time=20.53  embed_bce=0.483  embed_fid=0.007203  embed_bit_acc=0.7305
+[m1_s1] step 200  time=32.75  embed_bce=0.618  embed_fid=0.0103  embed_bit_acc=0.6406
+[m1_s1] step 300  time=42.2  embed_bce=0.3443  embed_fid=0.009132  embed_bit_acc=0.8008
+[m1_s1] step 400  time=51.55  embed_bce=0.3996  embed_fid=0.009297  embed_bit_acc=0.8359
+[m1_s1] step 500  time=61.24  embed_bce=0.3146  embed_fid=0.009154  embed_bit_acc=0.8164
+[m1_s1] step 600  time=76.54  embed_bce=0.3627  embed_fid=0.01037  embed_bit_acc=0.8555
+[m1_s1] step 700  time=91.19  embed_bce=0.04498  embed_fid=0.01153  embed_bit_acc=0.9961
+[m1_s1] step 799  time=105.9  embed_bce=0.3024  embed_fid=0.008371  embed_bit_acc=0.8008
+[embed] vit/garden/m1_s1: cost PSNR 42.91 dB, held-out BA 0.523 BCE 0.694 TPR@1 0.00

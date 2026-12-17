@@ -1,0 +1,6 @@
+[import] scene hotdog: 139590 Gaussians, held-out PSNR 39.27 dB
+[import] scene bonsai: 1221444 Gaussians, held-out PSNR 32.67 dB
+[import] scene lego: 304128 Gaussians, held-out PSNR 38.35 dB
+[import] scene ship: 329822 Gaussians, held-out PSNR 32.91 dB
+[import] scene garden: 2996674 Gaussians, held-out PSNR 29.72 dB
+[import] scene room: 1411051 Gaussians, held-out PSNR 32.53 dB

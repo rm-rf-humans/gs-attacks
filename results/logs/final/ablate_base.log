@@ -1,0 +1,23 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=6.98  embed_bce=0.7483  embed_fid=0  embed_bit_acc=0.5234
+[m0_s0] step 100  time=18.14  embed_bce=0.5761  embed_fid=0.002574  embed_bit_acc=0.6836
+[m0_s0] step 200  time=29.16  embed_bce=0.5283  embed_fid=0.003243  embed_bit_acc=0.7266
+[m0_s0] step 300  time=40.54  embed_bce=0.4952  embed_fid=0.00356  embed_bit_acc=0.7461
+[m0_s0] step 400  time=51.43  embed_bce=0.3416  embed_fid=0.003626  embed_bit_acc=0.8359
+[m0_s0] step 500  time=62.4  embed_bce=0.3191  embed_fid=0.0045  embed_bit_acc=0.8828
+[m0_s0] step 600  time=73.6  embed_bce=0.2009  embed_fid=0.004581  embed_bit_acc=0.9219
+[m0_s0] step 700  time=82.17  embed_bce=0.2798  embed_fid=0.004306  embed_bit_acc=0.8945
+[m0_s0] step 799  time=88.79  embed_bce=0.1758  embed_fid=0.004183  embed_bit_acc=0.9414
+[embed] vit@ablate-base/hotdog/m0_s0: cost PSNR 42.67 dB, held-out BA 0.770 BCE 0.489 TPR@1 0.48
+[m0_s0] step 0  time=3.02  embed_bce=0.7627  embed_fid=0  embed_bit_acc=0.5156
+[m0_s0] step 100  time=16.34  embed_bce=0.676  embed_fid=0.005128  embed_bit_acc=0.6562
+[m0_s0] step 200  time=29.74  embed_bce=0.5834  embed_fid=0.007288  embed_bit_acc=0.6992
+[m0_s0] step 300  time=43.34  embed_bce=0.5242  embed_fid=0.008746  embed_bit_acc=0.6758
+[m0_s0] step 400  time=56.31  embed_bce=0.451  embed_fid=0.008014  embed_bit_acc=0.7188
+[m0_s0] step 500  time=68.22  embed_bce=0.2865  embed_fid=0.01125  embed_bit_acc=0.8633
+[m0_s0] step 600  time=78.9  embed_bce=0.3558  embed_fid=0.009597  embed_bit_acc=0.8164
+[m0_s0] step 700  time=89.04  embed_bce=0.2355  embed_fid=0.00886  embed_bit_acc=0.8711
+[m0_s0] step 799  time=97.89  embed_bce=0.2626  embed_fid=0.009027  embed_bit_acc=0.9062
+[embed] vit@ablate-base/bonsai/m0_s0: cost PSNR 42.23 dB, held-out BA 0.530 BCE 0.733 TPR@1 0.00

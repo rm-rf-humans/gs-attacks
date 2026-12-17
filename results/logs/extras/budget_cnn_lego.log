@@ -1,0 +1,5 @@
+budget cnn lego {'views': 1} 0.686 0.438 32.3
+budget cnn lego {'views': 4} 0.68 0.469 37.0
+budget cnn lego {'views': 16} 0.677 0.469 39.5
+budget cnn lego {'views': 64} 0.636 0.469 40.0
+budget cnn lego {'views': 350} 0.551 0.529 40.5

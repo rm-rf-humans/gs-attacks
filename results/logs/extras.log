@@ -1,0 +1,13 @@
+00:29:22 fig_grid ok
+00:29:28 fig_heat ok
+00:30:11 fig_allviews ok
+00:36:51 fig_progress ok
+00:36:54 FAILED density_vit_ship
+00:36:54 FAILED density_cnn_lego
+00:36:55 FAILED density_vit_lego
+00:36:55 FAILED density_cnn_ship
+00:36:57 FAILED budget_vit_lego
+00:36:57 FAILED budget_cnn_ship
+00:36:58 FAILED budget_vit_ship
+00:36:58 FAILED budget_cnn_lego
+EXTRAS DONE

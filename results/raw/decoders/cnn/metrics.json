@@ -1,0 +1,13 @@
+{
+  "decoder": "cnn",
+  "params": 315280,
+  "seconds": 532.0379595756531,
+  "clean_bce": 0.12363490835191528,
+  "clean_bit_acc": 0.94586181640625,
+  "clean_psnr": 35.66355514526367,
+  "clean_null_bit_acc": 0.503662109375,
+  "distorted_bce": 0.33207261983901504,
+  "distorted_bit_acc": 0.8773193359375,
+  "distorted_psnr": 25.43154525756836,
+  "distorted_null_bit_acc": 0.503662109375
+}

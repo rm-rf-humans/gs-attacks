@@ -1,0 +1,43 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=9.34  embed_bce=3.09  embed_fid=0  embed_bit_acc=0.5
+[m0_s0] step 100  time=29.95  embed_bce=2.926  embed_fid=0.0009552  embed_bit_acc=0.5352
+[m0_s0] step 200  time=51.09  embed_bce=3.034  embed_fid=0.001209  embed_bit_acc=0.5273
+[m0_s0] step 300  time=72.36  embed_bce=2.738  embed_fid=0.001325  embed_bit_acc=0.5273
+[m0_s0] step 400  time=93.03  embed_bce=2.479  embed_fid=0.001393  embed_bit_acc=0.5391
+[m0_s0] step 500  time=114.2  embed_bce=2.394  embed_fid=0.001604  embed_bit_acc=0.5352
+[m0_s0] step 600  time=135  embed_bce=2.2  embed_fid=0.001658  embed_bit_acc=0.543
+[m0_s0] step 700  time=155.5  embed_bce=2.434  embed_fid=0.00169  embed_bit_acc=0.5469
+[m0_s0] step 799  time=176.2  embed_bce=2.436  embed_fid=0.001399  embed_bit_acc=0.5352
+[embed] spread_spectrum/lego/m0_s0: cost PSNR 47.69 dB, held-out BA 0.534 BCE 2.645 TPR@1 0.00
+[m0_s1] step 0  time=3.11  embed_bce=2.292  embed_fid=0  embed_bit_acc=0.5547
+[m0_s1] step 100  time=23.07  embed_bce=2.792  embed_fid=0.0009821  embed_bit_acc=0.5078
+[m0_s1] step 200  time=44.33  embed_bce=2.743  embed_fid=0.001088  embed_bit_acc=0.4961
+[m0_s1] step 300  time=65.49  embed_bce=2.144  embed_fid=0.001257  embed_bit_acc=0.582
+[m0_s1] step 400  time=86.92  embed_bce=2.762  embed_fid=0.001253  embed_bit_acc=0.5234
+[m0_s1] step 500  time=107.9  embed_bce=2.466  embed_fid=0.001533  embed_bit_acc=0.5547
+[m0_s1] step 600  time=128.4  embed_bce=2.667  embed_fid=0.001381  embed_bit_acc=0.5312
+[m0_s1] step 700  time=148.5  embed_bce=2.421  embed_fid=0.001555  embed_bit_acc=0.5312
+[m0_s1] step 799  time=167.3  embed_bce=2.855  embed_fid=0.001625  embed_bit_acc=0.5234
+[embed] spread_spectrum/lego/m0_s1: cost PSNR 47.77 dB, held-out BA 0.531 BCE 2.658 TPR@1 0.00
+[m1_s0] step 0  time=3.05  embed_bce=3.337  embed_fid=0  embed_bit_acc=0.5
+[m1_s0] step 100  time=23.53  embed_bce=3.136  embed_fid=0.0009846  embed_bit_acc=0.4922
+[m1_s0] step 200  time=44.71  embed_bce=3.041  embed_fid=0.001219  embed_bit_acc=0.5156
+[m1_s0] step 300  time=66.62  embed_bce=2.712  embed_fid=0.001356  embed_bit_acc=0.5117
+[m1_s0] step 400  time=85.63  embed_bce=2.813  embed_fid=0.001355  embed_bit_acc=0.5469
+[m1_s0] step 500  time=106.7  embed_bce=2.036  embed_fid=0.001561  embed_bit_acc=0.6172
+[m1_s0] step 600  time=126  embed_bce=2.054  embed_fid=0.001631  embed_bit_acc=0.5742
+[m1_s0] step 700  time=146.1  embed_bce=2.297  embed_fid=0.001724  embed_bit_acc=0.5703
+[m1_s0] step 799  time=164.9  embed_bce=2.441  embed_fid=0.001452  embed_bit_acc=0.5391
+[embed] spread_spectrum/lego/m1_s0: cost PSNR 47.58 dB, held-out BA 0.509 BCE 2.745 TPR@1 0.00
+[m1_s1] step 0  time=3.25  embed_bce=2.846  embed_fid=0  embed_bit_acc=0.4844
+[m1_s1] step 100  time=24.11  embed_bce=2.817  embed_fid=0.001023  embed_bit_acc=0.5117
+[m1_s1] step 200  time=42.62  embed_bce=2.955  embed_fid=0.00107  embed_bit_acc=0.4922
+[m1_s1] step 300  time=60.07  embed_bce=2.529  embed_fid=0.001304  embed_bit_acc=0.5156
+[m1_s1] step 400  time=75.37  embed_bce=2.814  embed_fid=0.001278  embed_bit_acc=0.5273
+[m1_s1] step 500  time=88.55  embed_bce=2.855  embed_fid=0.001596  embed_bit_acc=0.5078
+[m1_s1] step 600  time=101.9  embed_bce=2.816  embed_fid=0.001367  embed_bit_acc=0.4922
+[m1_s1] step 700  time=112.8  embed_bce=2.599  embed_fid=0.001571  embed_bit_acc=0.5234
+[m1_s1] step 799  time=122.4  embed_bce=2.875  embed_fid=0.001589  embed_bit_acc=0.543
+[embed] spread_spectrum/lego/m1_s1: cost PSNR 47.80 dB, held-out BA 0.504 BCE 2.761 TPR@1 0.00

@@ -1,0 +1,75 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[attack] step 0  time=13.98  attack_lam0_bce=2.081  attack_lam0_fid=0  attack_lam0_bit_acc=0.5078
+[attack] step 100  time=38.72  attack_lam0_bce=0.6158  attack_lam0_fid=0.007318  attack_lam0_bit_acc=0.6406
+[attack] step 200  time=63.48  attack_lam0_bce=0.4484  attack_lam0_fid=0.01081  attack_lam0_bit_acc=0.7891
+[attack] step 300  time=88.06  attack_lam0_bce=0.4033  attack_lam0_fid=0.01475  attack_lam0_bit_acc=0.8086
+[attack] step 400  time=112.8  attack_lam0_bce=0.1117  attack_lam0_fid=0.01688  attack_lam0_bit_acc=0.9844
+[attack] step 500  time=137.5  attack_lam0_bce=0.1402  attack_lam0_fid=0.02028  attack_lam0_bit_acc=0.9531
+[attack] step 600  time=160  attack_lam0_bce=0.1  attack_lam0_fid=0.02709  attack_lam0_bit_acc=0.957
+[attack] step 700  time=184.6  attack_lam0_bce=0.01116  attack_lam0_fid=0.02769  attack_lam0_bit_acc=1
+[attack] step 800  time=209.1  attack_lam0_bce=0.02414  attack_lam0_fid=0.0288  attack_lam0_bit_acc=1
+[attack] step 900  time=233.9  attack_lam0_bce=0.01273  attack_lam0_fid=0.02974  attack_lam0_bit_acc=1
+[attack] step 999  time=257.8  attack_lam0_bce=0.006698  attack_lam0_fid=0.02983  attack_lam0_bit_acc=1
+[attack] vit/lego lam_a=0: PSNR drop 3.84 dB, BA held 0.529 train 0.500, removed=True
+[attack] step 0  time=268.3  attack_lam3_bce=2.081  attack_lam3_fid=0  attack_lam3_bit_acc=0.5078
+[attack] step 100  time=292.9  attack_lam3_bce=0.6084  attack_lam3_fid=0.00689  attack_lam3_bit_acc=0.6445
+[attack] step 200  time=315.2  attack_lam3_bce=0.448  attack_lam3_fid=0.009395  attack_lam3_bit_acc=0.7852
+[attack] step 300  time=340.2  attack_lam3_bce=0.4175  attack_lam3_fid=0.01179  attack_lam3_bit_acc=0.8164
+[attack] step 400  time=365.1  attack_lam3_bce=0.1741  attack_lam3_fid=0.0125  attack_lam3_bit_acc=0.957
+[attack] step 500  time=389.8  attack_lam3_bce=0.2205  attack_lam3_fid=0.01429  attack_lam3_bit_acc=0.9219
+[attack] step 600  time=414.4  attack_lam3_bce=0.1091  attack_lam3_fid=0.01747  attack_lam3_bit_acc=0.9609
+[attack] step 700  time=438.9  attack_lam3_bce=0.02333  attack_lam3_fid=0.01664  attack_lam3_bit_acc=1
+[attack] step 800  time=460.4  attack_lam3_bce=0.02399  attack_lam3_fid=0.01615  attack_lam3_bit_acc=1
+[attack] step 900  time=485.2  attack_lam3_bce=0.02075  attack_lam3_fid=0.01556  attack_lam3_bit_acc=1
+[attack] step 999  time=509  attack_lam3_bce=0.01084  attack_lam3_fid=0.01478  attack_lam3_bit_acc=1
+[attack] vit/lego lam_a=3: PSNR drop 2.31 dB, BA held 0.535 train 0.500, removed=True
+[attack] step 0  time=519.1  attack_lam30_bce=2.081  attack_lam30_fid=0  attack_lam30_bit_acc=0.5078
+[attack] step 100  time=543.9  attack_lam30_bce=0.601  attack_lam30_fid=0.004244  attack_lam30_bit_acc=0.6484
+[attack] step 200  time=568.7  attack_lam30_bce=0.4642  attack_lam30_fid=0.004534  attack_lam30_bit_acc=0.7383
+[attack] step 300  time=593.4  attack_lam30_bce=0.4413  attack_lam30_fid=0.005128  attack_lam30_bit_acc=0.7695
+[attack] step 400  time=615.9  attack_lam30_bce=0.2414  attack_lam30_fid=0.005287  attack_lam30_bit_acc=0.918
+[attack] step 500  time=640.9  attack_lam30_bce=0.2015  attack_lam30_fid=0.005848  attack_lam30_bit_acc=0.9336
+[attack] step 600  time=665.5  attack_lam30_bce=0.1722  attack_lam30_fid=0.00648  attack_lam30_bit_acc=0.9492
+[attack] step 700  time=690.2  attack_lam30_bce=0.07947  attack_lam30_fid=0.006077  attack_lam30_bit_acc=0.9883
+[attack] step 800  time=715.2  attack_lam30_bce=0.142  attack_lam30_fid=0.005877  attack_lam30_bit_acc=0.957
+[attack] step 900  time=739.9  attack_lam30_bce=0.09131  attack_lam30_fid=0.005978  attack_lam30_bit_acc=0.9844
+[attack] step 999  time=760.7  attack_lam30_bce=0.04278  attack_lam30_fid=0.005847  attack_lam30_bit_acc=1
+[attack] vit/lego lam_a=30: PSNR drop 0.66 dB, BA held 0.551 train 0.514, removed=True
+[attack] step 0  time=7.8  attack_lam0_bce=1.711  attack_lam0_fid=0  attack_lam0_bit_acc=0.5039
+[attack] step 100  time=32.18  attack_lam0_bce=0.6915  attack_lam0_fid=0.00804  attack_lam0_bit_acc=0.6562
+[attack] step 200  time=57.16  attack_lam0_bce=0.6624  attack_lam0_fid=0.009766  attack_lam0_bit_acc=0.5938
+[attack] step 300  time=81.89  attack_lam0_bce=0.4921  attack_lam0_fid=0.01332  attack_lam0_bit_acc=0.7617
+[attack] step 400  time=107  attack_lam0_bce=0.5423  attack_lam0_fid=0.01335  attack_lam0_bit_acc=0.7109
+[attack] step 500  time=127.6  attack_lam0_bce=0.3172  attack_lam0_fid=0.01928  attack_lam0_bit_acc=0.8633
+[attack] step 600  time=141.9  attack_lam0_bce=0.2624  attack_lam0_fid=0.02294  attack_lam0_bit_acc=0.9062
+[attack] step 700  time=156.2  attack_lam0_bce=0.2054  attack_lam0_fid=0.02351  attack_lam0_bit_acc=0.9453
+[attack] step 800  time=170.6  attack_lam0_bce=0.1043  attack_lam0_fid=0.02631  attack_lam0_bit_acc=0.9414
+[attack] step 900  time=184.9  attack_lam0_bce=0.0157  attack_lam0_fid=0.02919  attack_lam0_bit_acc=1
+[attack] step 999  time=197.8  attack_lam0_bce=0.2578  attack_lam0_fid=0.03297  attack_lam0_bit_acc=0.8906
+[attack] vit/lego lam_a=0: PSNR drop 3.89 dB, BA held 0.510 train 0.503, removed=True
+[attack] step 0  time=206.3  attack_lam3_bce=1.711  attack_lam3_fid=0  attack_lam3_bit_acc=0.5039
+[attack] step 100  time=219.8  attack_lam3_bce=0.7186  attack_lam3_fid=0.007534  attack_lam3_bit_acc=0.6367
+[attack] step 200  time=234.2  attack_lam3_bce=0.6699  attack_lam3_fid=0.008423  attack_lam3_bit_acc=0.5859
+[attack] step 300  time=248.5  attack_lam3_bce=0.5282  attack_lam3_fid=0.01084  attack_lam3_bit_acc=0.7656
+[attack] step 400  time=262.9  attack_lam3_bce=0.5355  attack_lam3_fid=0.01004  attack_lam3_bit_acc=0.7227
+[attack] step 500  time=277.2  attack_lam3_bce=0.3345  attack_lam3_fid=0.01327  attack_lam3_bit_acc=0.8594
+[attack] step 600  time=291.5  attack_lam3_bce=0.1902  attack_lam3_fid=0.01487  attack_lam3_bit_acc=0.9375
+[attack] step 700  time=305.5  attack_lam3_bce=0.1974  attack_lam3_fid=0.0155  attack_lam3_bit_acc=0.9297
+[attack] step 800  time=319.2  attack_lam3_bce=0.1789  attack_lam3_fid=0.01593  attack_lam3_bit_acc=0.9141
+[attack] step 900  time=333.8  attack_lam3_bce=0.01973  attack_lam3_fid=0.01622  attack_lam3_bit_acc=1
+[attack] step 999  time=349.7  attack_lam3_bce=0.1283  attack_lam3_fid=0.01685  attack_lam3_bit_acc=0.9688
+[attack] vit/lego lam_a=3: PSNR drop 2.41 dB, BA held 0.509 train 0.501, removed=True
+[attack] step 0  time=358.9  attack_lam30_bce=1.711  attack_lam30_fid=0  attack_lam30_bit_acc=0.5039
+[attack] step 100  time=373  attack_lam30_bce=0.6954  attack_lam30_fid=0.005002  attack_lam30_bit_acc=0.6484
+[attack] step 200  time=388.4  attack_lam30_bce=0.6823  attack_lam30_fid=0.003938  attack_lam30_bit_acc=0.543
+[attack] step 300  time=403.7  attack_lam30_bce=0.5172  attack_lam30_fid=0.004596  attack_lam30_bit_acc=0.75
+[attack] step 400  time=419.1  attack_lam30_bce=0.5674  attack_lam30_fid=0.004016  attack_lam30_bit_acc=0.7031
+[attack] step 500  time=435.1  attack_lam30_bce=0.3641  attack_lam30_fid=0.005497  attack_lam30_bit_acc=0.8359
+[attack] step 600  time=450.9  attack_lam30_bce=0.2905  attack_lam30_fid=0.005769  attack_lam30_bit_acc=0.8711
+[attack] step 700  time=467.2  attack_lam30_bce=0.3405  attack_lam30_fid=0.005803  attack_lam30_bit_acc=0.8633
+[attack] step 800  time=482.4  attack_lam30_bce=0.1906  attack_lam30_fid=0.005848  attack_lam30_bit_acc=0.9062
+[attack] step 900  time=497.5  attack_lam30_bce=0.07535  attack_lam30_fid=0.006118  attack_lam30_bit_acc=0.9922
+[attack] step 999  time=510.4  attack_lam30_bce=0.249  attack_lam30_fid=0.005969  attack_lam30_bit_acc=0.8945
+[attack] vit/lego lam_a=30: PSNR drop 0.66 dB, BA held 0.553 train 0.514, removed=True

@@ -1,0 +1,21 @@
+/workspace/glasssplat/src/glasssplat/watermark/stage1.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, loss=float(loss), bce=float(bce), img=float(img), train_bit_acc=acc,
+[spread_spectrum] step 0  time=9.5  loss=4.627e-09  bce=4.627e-09  img=0  train_bit_acc=1  strength=0  distortion=0  w_img=0
+[spread_spectrum] step 100  time=10.23  loss=1.687e-05  bce=1.687e-05  img=0  train_bit_acc=1  strength=0  distortion=0  w_img=0
+[spread_spectrum] step 200  time=10.97  loss=2.507e-07  bce=2.507e-07  img=0  train_bit_acc=1  strength=0  distortion=0  w_img=0
+[spread_spectrum] step 300  time=11.72  loss=9.1e-08  bce=9.1e-08  img=0  train_bit_acc=1  strength=0  distortion=0  w_img=0
+[spread_spectrum] step 400  time=12.61  loss=1.84e-05  bce=1.84e-05  img=0  train_bit_acc=1  strength=0  distortion=0.05  w_img=0
+[spread_spectrum] step 500  time=13.45  loss=0.0002566  bce=0.0002566  img=0  train_bit_acc=1  strength=0  distortion=0.1  w_img=0
+[spread_spectrum] step 600  time=14.34  loss=3.727  bce=3.727  img=0  train_bit_acc=0.4951  strength=0  distortion=0.15  w_img=0
+[spread_spectrum] step 700  time=15.59  loss=0.0009772  bce=0.0009772  img=0  train_bit_acc=0.999  strength=0  distortion=0.2  w_img=0
+[spread_spectrum] step 800  time=17.68  loss=0.07307  bce=0.07307  img=0  train_bit_acc=0.9775  strength=0  distortion=0.25  w_img=0
+[spread_spectrum] step 900  time=19.75  loss=1.007e-05  bce=1.007e-05  img=0  train_bit_acc=1  strength=0  distortion=0.3  w_img=0
+[spread_spectrum] step 999  time=22.06  val_bce=1.431e-06  val_bit_acc=1  val_psnr=31.27  val_null_bit_acc=0.5052
+[spread_spectrum] step 1000  time=22.09  loss=0.0001603  bce=0.0001603  img=0  train_bit_acc=1  strength=0  distortion=0.35  w_img=0
+[spread_spectrum] step 1100  time=24.21  loss=0.007815  bce=0.007815  img=0  train_bit_acc=0.998  strength=0  distortion=0.4  w_img=0
+[spread_spectrum] step 1200  time=26.3  loss=0.004804  bce=0.004804  img=0  train_bit_acc=0.999  strength=0  distortion=0.45  w_img=0
+[spread_spectrum] step 1300  time=28.43  loss=0.001296  bce=0.001296  img=0  train_bit_acc=0.999  strength=0  distortion=0.5  w_img=0
+[spread_spectrum] step 1400  time=30.47  loss=4.341e-06  bce=4.341e-06  img=0  train_bit_acc=1  strength=0  distortion=0.55  w_img=0
+[spread_spectrum] step 1499  time=32.66  val_bce=1.049e-06  val_bit_acc=1  val_psnr=31.27  val_null_bit_acc=0.5049
+[train-decoder] spread_spectrum: clean={'bce': 1.000000500029089e-06, 'bit_acc': 1.0, 'psnr': 31.26167869567871, 'null_bit_acc': 0.5045166015625} distorted={'bce': 1.5016663107738615, 'bit_acc': 0.74755859375, 'psnr': 23.58798599243164, 'null_bit_acc': 0.5045166015625}

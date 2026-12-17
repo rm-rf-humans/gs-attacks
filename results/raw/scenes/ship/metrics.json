@@ -1,0 +1,11 @@
+{
+  "scene": "ship",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 329822,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 32.905189514160156,
+  "heldout_ssim": 0.9143685698509216,
+  "seconds": 1005.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

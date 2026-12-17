@@ -1,0 +1,9 @@
+{"step": 0, "time": 3.78, "embed_bce": 0.687819242477417, "embed_fid": 0.0, "embed_bit_acc": 0.53515625}
+{"step": 100, "time": 17.66, "embed_bce": 0.6456016302108765, "embed_fid": 0.001864602672867477, "embed_bit_acc": 0.61328125}
+{"step": 200, "time": 41.92, "embed_bce": 0.5747472047805786, "embed_fid": 0.0020094169303774834, "embed_bit_acc": 0.70703125}
+{"step": 300, "time": 58.11, "embed_bce": 0.5539193749427795, "embed_fid": 0.0021702777594327927, "embed_bit_acc": 0.765625}
+{"step": 400, "time": 71.89, "embed_bce": 0.6165558099746704, "embed_fid": 0.0022661653347313404, "embed_bit_acc": 0.64453125}
+{"step": 500, "time": 86.06, "embed_bce": 0.4348577857017517, "embed_fid": 0.0022452326957136393, "embed_bit_acc": 0.86328125}
+{"step": 600, "time": 100.04, "embed_bce": 0.4845648407936096, "embed_fid": 0.0020936732180416584, "embed_bit_acc": 0.796875}
+{"step": 700, "time": 113.8, "embed_bce": 0.4625003933906555, "embed_fid": 0.002326014218851924, "embed_bit_acc": 0.8203125}
+{"step": 799, "time": 127.72, "embed_bce": 0.5162379145622253, "embed_fid": 0.0020430078729987144, "embed_bit_acc": 0.76953125}

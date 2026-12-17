@@ -1,0 +1,5 @@
+budget vit lego {'views': 1} 0.766 0.469 38.8
+budget vit lego {'views': 4} 0.759 0.5 41.2
+budget vit lego {'views': 16} 0.729 0.5 41.5
+budget vit lego {'views': 64} 0.684 0.5 41.6
+budget vit lego {'views': 350} 0.553 0.516 40.1

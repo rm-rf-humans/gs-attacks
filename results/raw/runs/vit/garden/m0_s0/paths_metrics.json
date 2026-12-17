@@ -1,0 +1,100 @@
+{
+  "decoder": "vit",
+  "scene": "garden",
+  "n_paths": 20,
+  "frames": 253,
+  "path_length_mean": 0.9712452414002828,
+  "spec": {
+    "max_steps": 60,
+    "every": 3,
+    "scale_frac": 0.01,
+    "n_paths": 20,
+    "model": "gru"
+  },
+  "models": {
+    "marked": {
+      "path_frames": {
+        "bce": 0.6926514420497615,
+        "bit_acc": 0.5292737154150198,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 16.936758041381836
+      },
+      "path_detect_rate": 0.0,
+      "heldout": {
+        "bce": 0.7087984490088878,
+        "bit_acc": 0.5221354166666666,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 16.70833396911621
+      },
+      "path_coverage": 0.9666088819503784,
+      "heldout_coverage": 0.9712159037590027
+    },
+    "attacked_lam0": {
+      "path_frames": {
+        "bce": 0.6914715266466828,
+        "bit_acc": 0.543848814229249,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.015,
+        "tpr@n16": 0.005,
+        "mean_match": 17.403162002563477
+      },
+      "path_detect_rate": 0.0,
+      "heldout": {
+        "bce": 0.7143757335983038,
+        "bit_acc": 0.5052083333333334,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 16.16666603088379
+      },
+      "path_coverage": 0.9666088819503784,
+      "heldout_coverage": 0.9712159037590027
+    },
+    "attacked_lam3": {
+      "path_frames": {
+        "bce": 0.7028738943714055,
+        "bit_acc": 0.5340909090909091,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 17.090909957885742
+      },
+      "path_detect_rate": 0.0,
+      "heldout": {
+        "bce": 0.7614712055420071,
+        "bit_acc": 0.5078125,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 16.25
+      },
+      "path_coverage": 0.9666088819503784,
+      "heldout_coverage": 0.9712159037590027
+    },
+    "attacked_lam30": {
+      "path_frames": {
+        "bce": 0.6950467192822954,
+        "bit_acc": 0.5379199604743083,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 17.213438034057617
+      },
+      "path_detect_rate": 0.0,
+      "heldout": {
+        "bce": 0.7346011998643238,
+        "bit_acc": 0.5078125,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 16.25
+      },
+      "path_coverage": 0.9666088819503784,
+      "heldout_coverage": 0.9712159037590027
+    }
+  }
+}

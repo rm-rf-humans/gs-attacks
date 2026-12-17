@@ -1,0 +1,23 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=9.82  embed_bce=0.7483  embed_fid=0  embed_bit_acc=0.5234
+[m0_s0] step 100  time=24.48  embed_bce=0.5236  embed_fid=0.004072  embed_bit_acc=0.7539
+[m0_s0] step 200  time=39.14  embed_bce=0.4685  embed_fid=0.006275  embed_bit_acc=0.7578
+[m0_s0] step 300  time=53.98  embed_bce=0.4377  embed_fid=0.007674  embed_bit_acc=0.7656
+[m0_s0] step 400  time=68.52  embed_bce=0.289  embed_fid=0.007787  embed_bit_acc=0.8555
+[m0_s0] step 500  time=83  embed_bce=0.2861  embed_fid=0.009638  embed_bit_acc=0.9023
+[m0_s0] step 600  time=97.65  embed_bce=0.09053  embed_fid=0.01076  embed_bit_acc=0.9805
+[m0_s0] step 700  time=112  embed_bce=0.2374  embed_fid=0.009641  embed_bit_acc=0.8867
+[m0_s0] step 799  time=126.3  embed_bce=0.1279  embed_fid=0.009294  embed_bit_acc=0.9492
+[embed] vit@lam6/hotdog: drop 3.47 dB, held-out BA 0.794 BCE 0.441
+[m0_s0] step 0  time=4.19  embed_bce=0.7627  embed_fid=0  embed_bit_acc=0.5156
+[m0_s0] step 100  time=20.67  embed_bce=0.6631  embed_fid=0.0108  embed_bit_acc=0.6406
+[m0_s0] step 200  time=36.93  embed_bce=0.5496  embed_fid=0.01579  embed_bit_acc=0.7227
+[m0_s0] step 300  time=53.02  embed_bce=0.5008  embed_fid=0.0193  embed_bit_acc=0.707
+[m0_s0] step 400  time=69  embed_bce=0.4305  embed_fid=0.01858  embed_bit_acc=0.7383
+[m0_s0] step 500  time=85.05  embed_bce=0.1399  embed_fid=0.02154  embed_bit_acc=0.9453
+[m0_s0] step 600  time=101.2  embed_bce=0.3743  embed_fid=0.02238  embed_bit_acc=0.7734
+[m0_s0] step 700  time=117.2  embed_bce=0.202  embed_fid=0.02005  embed_bit_acc=0.9219
+[m0_s0] step 799  time=132.4  embed_bce=0.2147  embed_fid=0.02243  embed_bit_acc=0.8945
+[embed] vit@lam6/bonsai: drop 1.48 dB, held-out BA 0.573 BCE 0.689

@@ -1,0 +1,11 @@
+{
+  "scene": "hotdog",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 139590,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 39.266483306884766,
+  "heldout_ssim": 0.9888913035392761,
+  "seconds": 763.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

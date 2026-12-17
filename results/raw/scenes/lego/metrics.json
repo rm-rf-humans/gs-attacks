@@ -1,0 +1,11 @@
+{
+  "scene": "lego",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 304128,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 38.3464469909668,
+  "heldout_ssim": 0.9891398549079895,
+  "seconds": 760.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

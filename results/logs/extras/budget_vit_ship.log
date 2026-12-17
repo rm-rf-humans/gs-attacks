@@ -1,0 +1,5 @@
+budget vit ship {'views': 1} 0.815 0.5 42.5
+budget vit ship {'views': 4} 0.821 0.5 43.3
+budget vit ship {'views': 16} 0.802 0.5 43.5
+budget vit ship {'views': 64} 0.728 0.5 43.7
+budget vit ship {'views': 350} 0.543 0.517 42.4

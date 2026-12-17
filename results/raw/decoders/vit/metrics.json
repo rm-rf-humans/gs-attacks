@@ -1,0 +1,13 @@
+{
+  "decoder": "vit",
+  "params": 2922128,
+  "seconds": 740.3856649398804,
+  "clean_bce": 0.0005711270693756325,
+  "clean_bit_acc": 1.0,
+  "clean_psnr": 37.70479965209961,
+  "clean_null_bit_acc": 0.49908447265625,
+  "distorted_bce": 0.10630563118022687,
+  "distorted_bit_acc": 0.93670654296875,
+  "distorted_psnr": 26.05865478515625,
+  "distorted_null_bit_acc": 0.49908447265625
+}

@@ -1,0 +1,34 @@
+stage1:
+  decoder: spread_spectrum
+  decoder_kwargs: {}
+  encoder: pattern
+  bits: 32
+  crop: 128
+  steps: 1500
+  batch_size: 32
+  lr: 0.01
+  weight_decay: 0.0
+  w_img: 0.2
+  w_img_start: 1000
+  w_img_ramp: 2000
+  strength_start: 0.1
+  strength_end: 0.05
+  strength_anneal:
+  - 1000
+  - 4000
+  distortion_start: 300
+  distortion_ramp: 2000
+  ss_alpha: 0.03
+  distortions: {}
+  eval_every: 1000
+  num_workers: 0
+  seed: 0
+scenes:
+- drums
+- ficus
+- materials
+- mic
+- flowers
+- stump
+- treehill
+- kitchen

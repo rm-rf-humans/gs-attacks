@@ -1,0 +1,6 @@
+density cnn lego {'views': 350, 'distance': 0.054373636071130264} 0.722 0.886 42.1
+density cnn lego {'views': 175, 'distance': 0.060258031620953376} 0.686 0.913 41.7
+density cnn lego {'views': 88, 'distance': 0.08589541808309244} 0.657 0.928 41.6
+density cnn lego {'views': 44, 'distance': 0.11402192604090566} 0.606 0.95 41.7
+density cnn lego {'views': 22, 'distance': 0.19297495681032503} 0.593 0.969 41.7
+density cnn lego {'views': 11, 'distance': 0.3017304250966118} 0.574 0.969 41.7

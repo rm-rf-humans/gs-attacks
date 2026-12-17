@@ -1,0 +1,23 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=6.32  embed_bce=0.8875  embed_fid=0  embed_bit_acc=0.5273
+[m0_s0] step 100  time=14.13  embed_bce=0.6143  embed_fid=0.003002  embed_bit_acc=0.6523
+[m0_s0] step 200  time=22.05  embed_bce=0.5828  embed_fid=0.003762  embed_bit_acc=0.7109
+[m0_s0] step 300  time=30.03  embed_bce=0.6677  embed_fid=0.004389  embed_bit_acc=0.6602
+[m0_s0] step 400  time=37.79  embed_bce=0.4889  embed_fid=0.004902  embed_bit_acc=0.7578
+[m0_s0] step 500  time=45.34  embed_bce=0.4129  embed_fid=0.005791  embed_bit_acc=0.8047
+[m0_s0] step 600  time=52.82  embed_bce=0.5038  embed_fid=0.00584  embed_bit_acc=0.75
+[m0_s0] step 700  time=60.47  embed_bce=0.3639  embed_fid=0.006201  embed_bit_acc=0.8438
+[m0_s0] step 799  time=67.44  embed_bce=0.3417  embed_fid=0.005393  embed_bit_acc=0.8828
+[embed] vit@ablate-shift4/lego/m0_s0: cost PSNR 41.89 dB, held-out BA 0.771 BCE 0.485 TPR@1 0.48
+[m0_s0] step 0  time=1.87  embed_bce=0.7071  embed_fid=0  embed_bit_acc=0.5
+[m0_s0] step 100  time=10.96  embed_bce=0.677  embed_fid=0.006785  embed_bit_acc=0.5938
+[m0_s0] step 200  time=19.65  embed_bce=0.6072  embed_fid=0.009983  embed_bit_acc=0.6797
+[m0_s0] step 300  time=28.45  embed_bce=0.6491  embed_fid=0.01395  embed_bit_acc=0.5547
+[m0_s0] step 400  time=37.08  embed_bce=0.5378  embed_fid=0.01458  embed_bit_acc=0.6914
+[m0_s0] step 500  time=45.82  embed_bce=0.5276  embed_fid=0.01475  embed_bit_acc=0.7617
+[m0_s0] step 600  time=54.63  embed_bce=0.5109  embed_fid=0.01445  embed_bit_acc=0.6992
+[m0_s0] step 700  time=63.33  embed_bce=0.5846  embed_fid=0.0149  embed_bit_acc=0.7695
+[m0_s0] step 799  time=71.93  embed_bce=0.4604  embed_fid=0.01599  embed_bit_acc=0.7109
+[embed] vit@ablate-shift4/garden/m0_s0: cost PSNR 39.35 dB, held-out BA 0.552 BCE 0.742 TPR@1 0.00

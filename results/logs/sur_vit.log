@@ -1,0 +1,206 @@
+/workspace/glasssplat/src/glasssplat/watermark/stage1.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, loss=float(loss), bce=float(bce), img=float(img), train_bit_acc=acc,
+[vit] step 0  time=32.69  loss=0.7297  bce=0.7297  img=0.2662  train_bit_acc=0.5088  strength=0.1  distortion=0  w_img=0
+[vit] step 100  time=54.89  loss=0.6959  bce=0.6959  img=0.2345  train_bit_acc=0.4902  strength=0.1  distortion=0  w_img=0
+[vit] step 200  time=76.67  loss=0.6985  bce=0.6985  img=0.2812  train_bit_acc=0.4883  strength=0.1  distortion=0  w_img=0
+[vit] step 300  time=98.49  loss=0.6936  bce=0.6936  img=0.2648  train_bit_acc=0.5098  strength=0.1  distortion=0  w_img=0
+[vit] step 400  time=113.7  loss=0.7196  bce=0.7196  img=0.2769  train_bit_acc=0.5098  strength=0.1  distortion=0.05  w_img=0
+[vit] step 500  time=117.3  loss=0.5419  bce=0.5419  img=0.294  train_bit_acc=0.7275  strength=0.1  distortion=0.1  w_img=0
+[vit] step 600  time=120.6  loss=0.445  bce=0.445  img=0.2738  train_bit_acc=0.7949  strength=0.1  distortion=0.15  w_img=0
+[vit] step 700  time=123.9  loss=0.3326  bce=0.3326  img=0.2861  train_bit_acc=0.8887  strength=0.1  distortion=0.2  w_img=0
+[vit] step 800  time=127.2  loss=0.9167  bce=0.9167  img=0.2853  train_bit_acc=0.4883  strength=0.1  distortion=0.25  w_img=0
+[vit] step 900  time=130.6  loss=0.1897  bce=0.1897  img=0.2755  train_bit_acc=0.9658  strength=0.1  distortion=0.3  w_img=0
+[vit] step 999  time=135.4  val_bce=0.1131  val_bit_acc=0.9913  val_psnr=27.6  val_null_bit_acc=0.4955
+[vit] step 1000  time=135.6  loss=0.1095  bce=0.1095  img=0.2953  train_bit_acc=0.9922  strength=0.1  distortion=0.35  w_img=0
+[vit] step 1100  time=150.3  loss=0.08719  bce=0.0846  img=0.2595  train_bit_acc=0.999  strength=0.09833  distortion=0.4  w_img=0.01
+[vit] step 1200  time=164.3  loss=0.361  bce=0.3552  img=0.2916  train_bit_acc=0.8555  strength=0.09667  distortion=0.45  w_img=0.02
+[vit] step 1300  time=178.1  loss=0.06093  bce=0.05285  img=0.2693  train_bit_acc=1  strength=0.095  distortion=0.5  w_img=0.03
+[vit] step 1400  time=192.6  loss=0.0788  bce=0.06829  img=0.2629  train_bit_acc=0.9922  strength=0.09333  distortion=0.55  w_img=0.04
+[vit] step 1500  time=207  loss=0.06208  bce=0.04937  img=0.2542  train_bit_acc=0.9961  strength=0.09167  distortion=0.6  w_img=0.05
+[vit] step 1600  time=221.2  loss=0.07612  bce=0.06036  img=0.2627  train_bit_acc=0.9893  strength=0.09  distortion=0.65  w_img=0.06
+[vit] step 1700  time=235.6  loss=0.06628  bce=0.04979  img=0.2355  train_bit_acc=0.9951  strength=0.08833  distortion=0.7  w_img=0.07
+[vit] step 1800  time=250.2  loss=0.05318  bce=0.03428  img=0.2363  train_bit_acc=0.998  strength=0.08667  distortion=0.75  w_img=0.08
+[vit] step 1900  time=256.2  loss=0.04173  bce=0.02102  img=0.2302  train_bit_acc=1  strength=0.085  distortion=0.8  w_img=0.09
+[vit] step 1999  time=259.8  val_bce=0.03131  val_bit_acc=0.999  val_psnr=29.15  val_null_bit_acc=0.5027
+[vit] step 2000  time=259.8  loss=0.7341  bce=0.7116  img=0.2252  train_bit_acc=0.5137  strength=0.08333  distortion=0.85  w_img=0.1
+[vit] step 2100  time=263.2  loss=0.7497  bce=0.7262  img=0.2139  train_bit_acc=0.4766  strength=0.08167  distortion=0.9  w_img=0.11
+[vit] step 2200  time=266.4  loss=0.0475  bce=0.02476  img=0.1895  train_bit_acc=0.999  strength=0.08  distortion=0.95  w_img=0.12
+[vit] step 2300  time=269.8  loss=0.03991  bce=0.01828  img=0.1664  train_bit_acc=1  strength=0.07833  distortion=1  w_img=0.13
+[vit] step 2400  time=284.2  loss=0.04382  bce=0.02373  img=0.1435  train_bit_acc=0.998  strength=0.07667  distortion=1  w_img=0.14
+[vit] step 2500  time=300.3  loss=0.5898  bce=0.5654  img=0.1629  train_bit_acc=0.7432  strength=0.075  distortion=1  w_img=0.15
+[vit] step 2600  time=316.4  loss=0.05866  bce=0.03676  img=0.1369  train_bit_acc=0.9961  strength=0.07333  distortion=1  w_img=0.16
+[vit] step 2700  time=333.1  loss=0.03651  bce=0.01294  img=0.1387  train_bit_acc=1  strength=0.07167  distortion=1  w_img=0.17
+[vit] step 2800  time=349.5  loss=0.03173  bce=0.01014  img=0.12  train_bit_acc=1  strength=0.07  distortion=1  w_img=0.18
+[vit] step 2900  time=365.5  loss=0.03346  bce=0.01127  img=0.1168  train_bit_acc=1  strength=0.06833  distortion=1  w_img=0.19
+[vit] step 2999  time=381.8  val_bce=0.01235  val_bit_acc=0.9998  val_psnr=31.87  val_null_bit_acc=0.4949
+[vit] step 3000  time=382  loss=0.367  bce=0.3453  img=0.1085  train_bit_acc=0.8721  strength=0.06667  distortion=1  w_img=0.2
+[vit] step 3100  time=398.3  loss=0.7911  bce=0.7708  img=0.1015  train_bit_acc=0.5049  strength=0.065  distortion=1  w_img=0.2
+[vit] step 3200  time=403.4  loss=0.03374  bce=0.0128  img=0.1047  train_bit_acc=1  strength=0.06333  distortion=1  w_img=0.2
+[vit] step 3300  time=406.7  loss=0.03353  bce=0.006665  img=0.1343  train_bit_acc=1  strength=0.06167  distortion=1  w_img=0.2
+[vit] step 3400  time=410.1  loss=0.1234  bce=0.1038  img=0.09805  train_bit_acc=0.9609  strength=0.06  distortion=1  w_img=0.2
+[vit] step 3500  time=413.5  loss=0.2172  bce=0.1967  img=0.1025  train_bit_acc=0.9209  strength=0.05833  distortion=1  w_img=0.2
+[vit] step 3600  time=416.9  loss=0.7098  bce=0.6927  img=0.08568  train_bit_acc=0.5361  strength=0.05667  distortion=1  w_img=0.2
+[vit] step 3700  time=420.3  loss=0.6301  bce=0.6157  img=0.07198  train_bit_acc=0.6523  strength=0.055  distortion=1  w_img=0.2
+[vit] step 3800  time=423.7  loss=0.02781  bce=0.01293  img=0.07438  train_bit_acc=1  strength=0.05333  distortion=1  w_img=0.2
+[vit] step 3900  time=427.9  loss=0.02795  bce=0.01508  img=0.06439  train_bit_acc=0.999  strength=0.05167  distortion=1  w_img=0.2
+[vit] step 3999  time=450.6  val_bce=0.01246  val_bit_acc=0.999  val_psnr=35.65  val_null_bit_acc=0.4983
+[vit] step 4000  time=450.9  loss=0.01811  bce=0.00774  img=0.05187  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4100  time=474.8  loss=0.02512  bce=0.01176  img=0.0668  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4200  time=499  loss=0.3699  bce=0.3549  img=0.07517  train_bit_acc=0.8643  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4300  time=523.3  loss=0.02126  bce=0.006888  img=0.07188  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4400  time=547.9  loss=0.03015  bce=0.01531  img=0.07421  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4500  time=571  loss=0.1436  bce=0.1282  img=0.07717  train_bit_acc=0.9531  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4600  time=588.1  loss=0.01685  bce=0.004669  img=0.06091  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4700  time=607.8  loss=0.02266  bce=0.01044  img=0.06114  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4800  time=619.5  loss=0.01652  bce=0.004424  img=0.06048  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4900  time=630.7  loss=0.7074  bce=0.6961  img=0.05663  train_bit_acc=0.5381  strength=0.05  distortion=1  w_img=0.2
+[vit] step 4999  time=647.1  val_bce=0.008427  val_bit_acc=0.9994  val_psnr=34.87  val_null_bit_acc=0.4978
+[vit] step 5000  time=647.3  loss=0.02344  bce=0.01154  img=0.05951  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5100  time=671  loss=0.4832  bce=0.4713  img=0.05949  train_bit_acc=0.7812  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5200  time=694.6  loss=0.0158  bce=0.005578  img=0.05113  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5300  time=716.9  loss=0.02095  bce=0.009205  img=0.05871  train_bit_acc=0.999  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5400  time=734.7  loss=0.09461  bce=0.0832  img=0.05709  train_bit_acc=0.9688  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5500  time=754.7  loss=0.02049  bce=0.009477  img=0.05506  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5600  time=778.2  loss=0.5882  bce=0.5769  img=0.05678  train_bit_acc=0.7217  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5700  time=802.3  loss=0.02937  bce=0.01894  img=0.05216  train_bit_acc=0.9951  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5800  time=822.8  loss=0.01473  bce=0.004295  img=0.05219  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5900  time=837.1  loss=0.0138  bce=0.002787  img=0.05509  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 5999  time=854.8  val_bce=0.004082  val_bit_acc=1  val_psnr=36.37  val_null_bit_acc=0.4956
+[vit] step 6000  time=854.9  loss=0.01192  bce=0.003096  img=0.04411  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6100  time=873  loss=0.02597  bce=0.01482  img=0.05575  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6200  time=893.5  loss=0.4458  bce=0.4363  img=0.04768  train_bit_acc=0.8008  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6300  time=913.9  loss=0.5286  bce=0.5181  img=0.05251  train_bit_acc=0.75  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6400  time=938.3  loss=0.01589  bce=0.002882  img=0.06505  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6500  time=962.6  loss=0.01605  bce=0.004722  img=0.05666  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6600  time=986.8  loss=0.01485  bce=0.006147  img=0.04352  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6700  time=1007  loss=0.0175  bce=0.00694  img=0.05282  train_bit_acc=0.999  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6800  time=1025  loss=0.7024  bce=0.6941  img=0.04147  train_bit_acc=0.5498  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6900  time=1038  loss=0.2166  bce=0.2062  img=0.05186  train_bit_acc=0.9082  strength=0.05  distortion=1  w_img=0.2
+[vit] step 6999  time=1047  val_bce=0.003903  val_bit_acc=0.9998  val_psnr=36.21  val_null_bit_acc=0.5011
+[vit] step 7000  time=1047  loss=0.01892  bce=0.00878  img=0.05068  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7100  time=1057  loss=0.7317  bce=0.722  img=0.04825  train_bit_acc=0.4678  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7200  time=1066  loss=0.2202  bce=0.2106  img=0.04795  train_bit_acc=0.916  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7300  time=1081  loss=0.01652  bce=0.005793  img=0.05366  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7400  time=1097  loss=0.03269  bce=0.0222  img=0.05243  train_bit_acc=0.9951  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7500  time=1112  loss=0.08648  bce=0.07712  img=0.04681  train_bit_acc=0.9717  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7600  time=1124  loss=0.8742  bce=0.865  img=0.04633  train_bit_acc=0.498  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7700  time=1133  loss=0.01079  bce=0.002258  img=0.04267  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7800  time=1141  loss=0.05419  bce=0.0458  img=0.04192  train_bit_acc=0.9854  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7900  time=1148  loss=0.01143  bce=0.001725  img=0.04851  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 7999  time=1155  val_bce=0.00273  val_bit_acc=1  val_psnr=36.9  val_null_bit_acc=0.4977
+[vit] step 8000  time=1155  loss=0.01121  bce=0.00242  img=0.04393  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8100  time=1159  loss=0.7109  bce=0.7007  img=0.05084  train_bit_acc=0.5137  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8200  time=1162  loss=0.01196  bce=0.003121  img=0.04421  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8300  time=1165  loss=0.03082  bce=0.02157  img=0.04625  train_bit_acc=0.9932  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8400  time=1169  loss=0.01191  bce=0.002407  img=0.04752  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8500  time=1172  loss=0.01135  bce=0.001554  img=0.04897  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8600  time=1175  loss=0.0116  bce=0.002065  img=0.04767  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8700  time=1179  loss=0.01243  bce=0.002404  img=0.05014  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8800  time=1182  loss=0.0126  bce=0.003247  img=0.04675  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8900  time=1185  loss=0.03003  bce=0.02134  img=0.04344  train_bit_acc=0.9932  strength=0.05  distortion=1  w_img=0.2
+[vit] step 8999  time=1188  val_bce=0.001974  val_bit_acc=1  val_psnr=36.66  val_null_bit_acc=0.5
+[vit] step 9000  time=1188  loss=0.08293  bce=0.07345  img=0.04737  train_bit_acc=0.9707  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9100  time=1192  loss=0.01046  bce=0.001558  img=0.04452  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9200  time=1195  loss=0.009671  bce=0.001298  img=0.04187  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9300  time=1198  loss=0.1477  bce=0.1396  img=0.04047  train_bit_acc=0.9678  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9400  time=1202  loss=0.01129  bce=0.001349  img=0.0497  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9500  time=1205  loss=0.01864  bce=0.01066  img=0.03987  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9600  time=1209  loss=0.01036  bce=0.001848  img=0.04257  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9700  time=1212  loss=0.716  bce=0.7079  img=0.04045  train_bit_acc=0.5  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9800  time=1218  loss=0.009563  bce=0.001314  img=0.04124  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9900  time=1225  loss=0.2759  bce=0.2674  img=0.04263  train_bit_acc=0.9004  strength=0.05  distortion=1  w_img=0.2
+[vit] step 9999  time=1231  val_bce=0.001693  val_bit_acc=1  val_psnr=36.64  val_null_bit_acc=0.4971
+[vit] step 10000  time=1231  loss=0.01079  bce=0.002028  img=0.04382  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10100  time=1238  loss=0.01006  bce=0.001363  img=0.04348  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10200  time=1244  loss=0.018  bce=0.008877  img=0.04559  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10300  time=1251  loss=0.7071  bce=0.6989  img=0.04125  train_bit_acc=0.498  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10400  time=1257  loss=0.7719  bce=0.7635  img=0.04185  train_bit_acc=0.4473  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10500  time=1263  loss=0.08845  bce=0.08074  img=0.03854  train_bit_acc=0.9717  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10600  time=1269  loss=0.009855  bce=0.001044  img=0.04406  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10700  time=1275  loss=0.01011  bce=0.002057  img=0.04028  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10800  time=1279  loss=0.00944  bce=0.001167  img=0.04136  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10900  time=1282  loss=0.01319  bce=0.004334  img=0.04427  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 10999  time=1286  val_bce=0.0015  val_bit_acc=1  val_psnr=36.98  val_null_bit_acc=0.4943
+[vit] step 11000  time=1286  loss=0.02674  bce=0.0185  img=0.04121  train_bit_acc=0.9951  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11100  time=1289  loss=0.01135  bce=0.003796  img=0.03778  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11200  time=1292  loss=0.01219  bce=0.004024  img=0.04084  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11300  time=1295  loss=0.02458  bce=0.01727  img=0.03655  train_bit_acc=0.9941  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11400  time=1298  loss=0.01022  bce=0.002099  img=0.0406  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11500  time=1302  loss=0.00851  bce=0.001112  img=0.03699  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11600  time=1305  loss=0.3171  bce=0.308  img=0.04554  train_bit_acc=0.874  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11700  time=1308  loss=0.009007  bce=0.0009019  img=0.04053  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11800  time=1311  loss=0.008882  bce=0.001172  img=0.03855  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11900  time=1315  loss=0.083  bce=0.07565  img=0.03678  train_bit_acc=0.9717  strength=0.05  distortion=1  w_img=0.2
+[vit] step 11999  time=1321  val_bce=0.001217  val_bit_acc=1  val_psnr=37.26  val_null_bit_acc=0.4924
+[vit] step 12000  time=1322  loss=0.7158  bce=0.7076  img=0.04078  train_bit_acc=0.4766  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12100  time=1329  loss=0.008982  bce=0.001649  img=0.03667  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12200  time=1337  loss=0.7057  bce=0.6978  img=0.03964  train_bit_acc=0.5137  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12300  time=1345  loss=0.6986  bce=0.6908  img=0.039  train_bit_acc=0.5215  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12400  time=1353  loss=0.008699  bce=0.0009213  img=0.03889  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12500  time=1360  loss=0.007786  bce=0.00104  img=0.03373  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12600  time=1368  loss=0.03784  bce=0.03074  img=0.03549  train_bit_acc=0.9912  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12700  time=1375  loss=0.007579  bce=0.000711  img=0.03434  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12800  time=1383  loss=0.008752  bce=0.0007154  img=0.04018  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12900  time=1389  loss=0.008329  bce=0.00125  img=0.0354  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 12999  time=1392  val_bce=0.0008898  val_bit_acc=1  val_psnr=37.64  val_null_bit_acc=0.4976
+[vit] step 13000  time=1392  loss=0.008127  bce=0.001435  img=0.03346  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13100  time=1396  loss=0.7153  bce=0.7075  img=0.03871  train_bit_acc=0.4746  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13200  time=1399  loss=0.008418  bce=0.0007821  img=0.03818  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13300  time=1403  loss=0.02123  bce=0.01461  img=0.03311  train_bit_acc=0.9951  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13400  time=1406  loss=0.01001  bce=0.002399  img=0.03806  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13500  time=1409  loss=0.008925  bce=0.001801  img=0.03562  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13600  time=1413  loss=0.01192  bce=0.004292  img=0.03811  train_bit_acc=0.999  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13700  time=1416  loss=0.008988  bce=0.001322  img=0.03833  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13800  time=1419  loss=0.008657  bce=0.0008147  img=0.03921  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13900  time=1423  loss=0.00908  bce=0.0006801  img=0.042  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 13999  time=1426  val_bce=0.00104  val_bit_acc=1  val_psnr=37.1  val_null_bit_acc=0.5013
+[vit] step 14000  time=1426  loss=0.008798  bce=0.0007801  img=0.04009  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14100  time=1429  loss=0.008432  bce=0.0009068  img=0.03762  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14200  time=1432  loss=0.008606  bce=0.0007623  img=0.03922  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14300  time=1435  loss=0.008818  bce=0.001296  img=0.03761  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14400  time=1439  loss=0.008409  bce=0.001023  img=0.03693  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14500  time=1443  loss=0.713  bce=0.7054  img=0.03798  train_bit_acc=0.4551  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14600  time=1447  loss=0.007867  bce=0.000587  img=0.0364  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14700  time=1450  loss=0.007477  bce=0.0007563  img=0.03361  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14800  time=1453  loss=0.6988  bce=0.6918  img=0.03481  train_bit_acc=0.5234  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14900  time=1457  loss=0.6986  bce=0.6913  img=0.0362  train_bit_acc=0.5332  strength=0.05  distortion=1  w_img=0.2
+[vit] step 14999  time=1461  val_bce=0.0007815  val_bit_acc=1  val_psnr=37.54  val_null_bit_acc=0.4951
+[vit] step 15000  time=1461  loss=0.008398  bce=0.0007224  img=0.03838  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15100  time=1484  loss=0.009737  bce=0.002238  img=0.0375  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15200  time=1521  loss=0.7034  bce=0.6967  img=0.03368  train_bit_acc=0.4814  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15300  time=1558  loss=0.007985  bce=0.001093  img=0.03446  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15400  time=1596  loss=0.007216  bce=0.0006963  img=0.0326  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15500  time=1630  loss=0.01149  bce=0.004556  img=0.03464  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15600  time=1668  loss=0.02048  bce=0.01372  img=0.03382  train_bit_acc=0.9951  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15700  time=1705  loss=0.0718  bce=0.06497  img=0.03412  train_bit_acc=0.9746  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15800  time=1741  loss=0.02056  bce=0.01388  img=0.03339  train_bit_acc=0.998  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15900  time=1775  loss=0.01058  bce=0.003231  img=0.03674  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 15999  time=1813  val_bce=0.0007413  val_bit_acc=1  val_psnr=37.49  val_null_bit_acc=0.4933
+[vit] step 16000  time=1813  loss=0.007395  bce=0.001021  img=0.03187  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16100  time=1851  loss=0.7084  bce=0.7012  img=0.03585  train_bit_acc=0.4775  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16200  time=1888  loss=0.02161  bce=0.01493  img=0.03342  train_bit_acc=0.9941  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16300  time=1921  loss=0.007322  bce=0.0005583  img=0.03382  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16400  time=1958  loss=0.008152  bce=0.0008039  img=0.03674  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16500  time=1995  loss=0.006735  bce=0.0005144  img=0.0311  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16600  time=2032  loss=0.007015  bce=0.0005571  img=0.03229  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16700  time=2067  loss=0.008046  bce=0.0004708  img=0.03788  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16800  time=2104  loss=0.008701  bce=0.001653  img=0.03524  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16900  time=2141  loss=0.02131  bce=0.01469  img=0.03308  train_bit_acc=0.9961  strength=0.05  distortion=1  w_img=0.2
+[vit] step 16999  time=2179  val_bce=0.0006378  val_bit_acc=1  val_psnr=37.53  val_null_bit_acc=0.5015
+[vit] step 17000  time=2179  loss=0.008279  bce=0.0009704  img=0.03654  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17100  time=2211  loss=0.01311  bce=0.005907  img=0.03602  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17200  time=2247  loss=0.007459  bce=0.0006862  img=0.03386  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17300  time=2285  loss=0.007104  bce=0.0004318  img=0.03336  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17400  time=2322  loss=0.007285  bce=0.000505  img=0.0339  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17500  time=2355  loss=0.1243  bce=0.1174  img=0.03459  train_bit_acc=0.958  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17600  time=2374  loss=0.009053  bce=0.002294  img=0.0338  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17700  time=2393  loss=0.01705  bce=0.01031  img=0.03373  train_bit_acc=0.9971  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17800  time=2412  loss=0.007387  bce=0.0008236  img=0.03282  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17900  time=2429  loss=0.007163  bce=0.0005013  img=0.03331  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 17999  time=2448  val_bce=0.0006995  val_bit_acc=1  val_psnr=37.57  val_null_bit_acc=0.4969
+[vit] step 18000  time=2448  loss=0.008337  bce=0.001194  img=0.03572  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 18100  time=2467  loss=0.007081  bce=0.0004581  img=0.03312  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2
+[vit] step 18200  time=2486  loss=0.0193  bce=0.01222  img=0.03537  train_bit_acc=0.999  strength=0.05  distortion=1  w_img=0.2
+[vit] step 18300  time=2506  loss=0.01858  bce=0.01173  img=0.03423  train_bit_acc=0.9971  strength=0.05  distortion=1  w_img=0.2
+[vit] step 18400  time=2525  loss=0.007908  bce=0.0007449  img=0.03581  train_bit_acc=1  strength=0.05  distortion=1  w_img=0.2

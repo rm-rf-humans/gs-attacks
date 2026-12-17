@@ -1,0 +1,9 @@
+lego: 350 train / 50 held-out views -> /workspace/gs_official/splits/lego
+ship: 350 train / 50 held-out views -> /workspace/gs_official/splits/ship
+hotdog: 350 train / 50 held-out views -> /workspace/gs_official/splits/hotdog
+23:23:16 lego exit 0
+23:23:19 hotdog exit 0
+23:27:21 ship exit 0
+23:28:59 bonsai exit 0
+23:29:25 room exit 0
+23:31:36 garden exit 0

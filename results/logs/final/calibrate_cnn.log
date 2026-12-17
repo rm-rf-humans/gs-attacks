@@ -1,0 +1,1 @@
+[calibrate] cnn: tau={1: 26, 4: 26, 16: 26} check_fpr={1: 5.2e-05, 4: 0.0, 16: 0.0002} renders=100000

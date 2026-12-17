@@ -1,0 +1,4 @@
+[paths] cnn/lego: frame BA 0.571 vs held-out 0.720; path detection 0.05; coverage 0.29 vs 0.29
+[paths] cnn/ship: frame BA 0.578 vs held-out 0.694; path detection 0.05; coverage 0.41 vs 0.46
+[paths] cnn/garden: frame BA 0.538 vs held-out 0.531; path detection 0.00; coverage 0.97 vs 0.97
+[paths] cnn/room: frame BA 0.535 vs held-out 0.565; path detection 0.00; coverage 0.97 vs 0.98

@@ -39,6 +39,18 @@ The tests with fewer embedding or attack cameras, and then the figures and table
 
 The report is in `report/report.pdf` and the slides are in `presentation/slides.pdf`.
 
+## Saved results
+
+`results/raw/` holds the raw outputs of the final run: metrics, configs, messages and the trained decoders. `results/logs/` holds the run logs, and `results/experiment_log.md` what went wrong on the way. Exact package versions are in `requirements-lock.txt`. The charts and tables can be rebuilt from them without a GPU:
+
+```bash
+mkdir -p figures && cp results/analysis/* figures/
+.venv/bin/python experiments/figures_charts.py --root results/raw
+.venv/bin/python experiments/report_numbers.py --root results/raw
+```
+
+Scene files are not stored (47 GB); the scripts above recreate them.
+
 ## Results
 
 Share of message bits read from held-out cameras, as the mean over 2 scenes, 2 messages and 2 seeds. Guessing gives 50%.

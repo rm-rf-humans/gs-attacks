@@ -1,0 +1,23 @@
+/workspace/glasssplat/src/glasssplat/watermark/embed.py:124: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  logger.log(step, **{f"{tag}_bce": float(bce), f"{tag}_fid": float(fid), f"{tag}_bit_acc": acc})
+[m0_s0] step 0  time=9.39  embed_bce=2.894  embed_fid=0  embed_bit_acc=0.4805
+[m0_s0] step 100  time=22.35  embed_bce=2.634  embed_fid=0.0007765  embed_bit_acc=0.5273
+[m0_s0] step 200  time=35.93  embed_bce=3.164  embed_fid=0.001117  embed_bit_acc=0.5352
+[m0_s0] step 300  time=49.68  embed_bce=2.38  embed_fid=0.001259  embed_bit_acc=0.5625
+[m0_s0] step 400  time=63  embed_bce=2.831  embed_fid=0.001193  embed_bit_acc=0.4766
+[m0_s0] step 500  time=76.17  embed_bce=2.427  embed_fid=0.001485  embed_bit_acc=0.5664
+[m0_s0] step 600  time=89.55  embed_bce=2.418  embed_fid=0.001637  embed_bit_acc=0.5625
+[m0_s0] step 700  time=102.8  embed_bce=2.01  embed_fid=0.001491  embed_bit_acc=0.6172
+[m0_s0] step 799  time=113.4  embed_bce=2.012  embed_fid=0.001277  embed_bit_acc=0.582
+[embed] spread_spectrum@lam200/hotdog: drop 0.90 dB, held-out BA 0.541 BCE 2.490
+[m0_s0] step 0  time=4.57  embed_bce=3.236  embed_fid=0  embed_bit_acc=0.5117
+[m0_s0] step 100  time=18.12  embed_bce=2.619  embed_fid=0.002324  embed_bit_acc=0.5195
+[m0_s0] step 200  time=31.6  embed_bce=2.851  embed_fid=0.002793  embed_bit_acc=0.4961
+[m0_s0] step 300  time=45.02  embed_bce=2.286  embed_fid=0.003129  embed_bit_acc=0.5352
+[m0_s0] step 400  time=58.23  embed_bce=2.23  embed_fid=0.003004  embed_bit_acc=0.5703
+[m0_s0] step 500  time=71.82  embed_bce=1.936  embed_fid=0.003151  embed_bit_acc=0.6133
+[m0_s0] step 600  time=85.15  embed_bce=1.832  embed_fid=0.003303  embed_bit_acc=0.6719
+[m0_s0] step 700  time=98.37  embed_bce=1.67  embed_fid=0.003612  embed_bit_acc=0.6211
+[m0_s0] step 799  time=109.9  embed_bce=1.64  embed_fid=0.003185  embed_bit_acc=0.6133
+[embed] spread_spectrum@lam200/bonsai: drop 0.23 dB, held-out BA 0.511 BCE 2.672

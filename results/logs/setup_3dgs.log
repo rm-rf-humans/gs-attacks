@@ -1,0 +1,28 @@
++ ROOT=/workspace
++ export CUDA_HOME=/usr/local/cuda TORCH_CUDA_ARCH_LIST=9.0 MAX_JOBS=64
++ CUDA_HOME=/usr/local/cuda
++ TORCH_CUDA_ARCH_LIST=9.0
++ MAX_JOBS=64
++ export PATH=/usr/local/cuda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ PATH=/usr/local/cuda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ mkdir -p /workspace/third_party
++ cd /workspace/third_party
++ [[ ! -d gaussian-splatting/.git ]]
++ git clone -q https://github.com/graphdeco-inria/gaussian-splatting.git
++ git -C gaussian-splatting checkout -q 472689c0dc70417448fb451bf529ae532d32c095
++ git -C gaussian-splatting submodule update -q --init --recursive submodules/diff-gaussian-rasterization submodules/simple-knn
++ cd gaussian-splatting
++ R=submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h
++ grep -q '<cstdint>' submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h
++ sed -i 's/#include <iostream>/#include <iostream>\n#include <cstdint>/' submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h
++ K=submodules/simple-knn/simple_knn.cu
++ grep -q '<cfloat>' submodules/simple-knn/simple_knn.cu
++ sed -i '1i #include <cfloat>' submodules/simple-knn/simple_knn.cu
++ sed -i 's/np.array(arr\*255.0, dtype=np.byte)/np.array(arr*255.0, dtype=np.uint8)/' scene/dataset_readers.py
++ python3 -m venv --system-site-packages /workspace/gs_venv
++ PIP=/workspace/gs_venv/bin/pip
++ /workspace/gs_venv/bin/pip install -q ninja setuptools wheel plyfile opencv-python-headless tqdm
++ /workspace/gs_venv/bin/pip install -q --no-build-isolation ./submodules/diff-gaussian-rasterization
++ /workspace/gs_venv/bin/pip install -q --no-build-isolation ./submodules/simple-knn
++ /workspace/gs_venv/bin/python -c 'import torch, diff_gaussian_rasterization, simple_knn; print('\''3DGS_ENV_OK'\'')'
+3DGS_ENV_OK

@@ -1,0 +1,11 @@
+{
+  "scene": "room",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 1411051,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 32.53168869018555,
+  "heldout_ssim": 0.9489158987998962,
+  "seconds": 1129.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

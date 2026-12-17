@@ -1,0 +1,107 @@
+{
+  "decoder": "spread_spectrum",
+  "scene": "lego",
+  "message_id": 0,
+  "seed": 1,
+  "marked_psnr_vs_gt": 37.80412673950195,
+  "marked_detected_pooled_all": false,
+  "recon_seconds": 760.0,
+  "levels": [
+    {
+      "lam_a": 0.0,
+      "attack_seconds": 185.3334002494812,
+      "cost_ratio": 0.24385973717037,
+      "psnr_vs_gt": 24.811134338378906,
+      "psnr_drop": 12.992992401123047,
+      "heldout": {
+        "bce": 2.5687492625003654,
+        "bit_acc": 0.5375,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 17.200000762939453
+      },
+      "train_views": {
+        "bce": 2.245746598193112,
+        "bit_acc": 0.5635653409090909,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 18.034090042114258
+      },
+      "view_gap": 0.02606534090909096,
+      "read_message_correct": 0.875,
+      "target_bit_acc_heldout": 0.7237499952316284,
+      "target_bit_acc_train": 0.9939630627632141,
+      "target_agreement_with_m": 0.5625,
+      "detected_pooled_all": false,
+      "js_to_null": 0.0441026268219227,
+      "random_pose_bit_acc": 0.5278125,
+      "removed": false
+    },
+    {
+      "lam_a": 3.0,
+      "attack_seconds": 185.68623661994934,
+      "cost_ratio": 0.24432399555256493,
+      "psnr_vs_gt": 26.741254806518555,
+      "psnr_drop": 11.062871932983398,
+      "heldout": {
+        "bce": 2.5380317626956828,
+        "bit_acc": 0.535625,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 17.139999389648438
+      },
+      "train_views": {
+        "bce": 2.07488913794583,
+        "bit_acc": 0.5639204545454546,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 18.045454025268555
+      },
+      "view_gap": 0.028295454545454568,
+      "read_message_correct": 0.875,
+      "target_bit_acc_heldout": 0.7081249952316284,
+      "target_bit_acc_train": 0.9886363744735718,
+      "target_agreement_with_m": 0.5625,
+      "detected_pooled_all": false,
+      "js_to_null": 0.06224102266572771,
+      "random_pose_bit_acc": 0.5321875,
+      "removed": false
+    },
+    {
+      "lam_a": 30.0,
+      "attack_seconds": 186.23976850509644,
+      "cost_ratio": 0.24505232698039003,
+      "psnr_vs_gt": 30.696733474731445,
+      "psnr_drop": 7.107393264770508,
+      "heldout": {
+        "bce": 2.4845838039829085,
+        "bit_acc": 0.535,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.005,
+        "tpr@n16": 0.0,
+        "mean_match": 17.1200008392334
+      },
+      "train_views": {
+        "bce": 1.8066182130277022,
+        "bit_acc": 0.5752840909090909,
+        "tpr@n1": 0.0,
+        "tpr@n4": 0.0,
+        "tpr@n16": 0.0,
+        "mean_match": 18.409090042114258
+      },
+      "view_gap": 0.04028409090909091,
+      "read_message_correct": 0.875,
+      "target_bit_acc_heldout": 0.6575000286102295,
+      "target_bit_acc_train": 0.8288352489471436,
+      "target_agreement_with_m": 0.5625,
+      "detected_pooled_all": false,
+      "js_to_null": 0.06463905832862875,
+      "random_pose_bit_acc": 0.52375,
+      "removed": false
+    }
+  ]
+}

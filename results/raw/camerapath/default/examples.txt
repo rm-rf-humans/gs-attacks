@@ -1,0 +1,119 @@
+clip 000095
+  prefix : tilt_up(12) forward(21) turn_left(5) forward(6) turn_left(8) forward(8)
+  real   : turn_left(4) forward(12) tilt_down(4) forward(1) tilt_down(1) forward(7) turn_left(3)
+  markov : still(8) forward(97) turn_right(14) forward(8) turn_right(57) still(4) turn_left(7)
+  markov : turn_right(18) forward(34) turn_left(12) left(6) turn_left(16) forward(8) turn_left(59)
+  markov : turn_right(44) still(26) up(2) still(1) forward(50) turn_right(2) still(1)
+  gru    : still(2) tilt_up(1) turn_right(3) tilt_down(1) turn_right(1) tilt_down(7) turn_right(31)
+  gru    : turn_left(22) forward(7) turn_left(1) forward(5) turn_left(11) forward(3) turn_left(1)
+  gru    : turn_right(2) forward(5) still(2) tilt_down(1) still(1) forward(6) still(5)
+
+clip 000115
+  prefix : turn_right(2) forward(11) turn_left(64) tilt_down(1)
+  real   : turn_left(7) tilt_down(4) still(2) turn_left(1)
+  markov : still(5) tilt_down(46) forward(2) turn_right(47)
+  markov : forward(11) still(4) forward(4) still(4)
+  markov : turn_left(43) forward(64) turn_right(14) forward(40)
+  gru    : turn_left(2) tilt_down(5) turn_left(16) tilt_down(2)
+  gru    : turn_left(4) tilt_down(25) turn_left(3) tilt_down(1)
+  gru    : forward(1) tilt_down(15) forward(1) turn_left(37)
+
+clip 000261
+  prefix : forward(75) tilt_up(3)
+  real   : forward(9) turn_left(5)
+  markov : still(19) forward(4)
+  markov : backward(11) turn_left(39)
+  markov : still(14) turn_left(37)
+  gru    : forward(3) tilt_up(1)
+  gru    : forward(32) tilt_up(2)
+  gru    : forward(1) tilt_up(1)
+
+clip 000341
+  prefix : turn_right(31) forward(24)
+  real   : still(1) forward(36)
+  markov : turn_left(7) forward(78)
+  markov : left(8) still(3)
+  markov : tilt_down(2) turn_right(2)
+  gru    : turn_right(28) forward(28)
+  gru    : turn_left(33) forward(6)
+  gru    : turn_left(2) forward(1)
+
+clip 000408
+  prefix : turn_right(4) still(6) tilt_down(1) still(10)
+  real   : tilt_down(1) still(2) turn_right(32) backward(11) turn_right(10)
+  markov : turn_right(4) forward(39) turn_left(1) forward(41) turn_right(17)
+  markov : turn_left(15) forward(50) turn_left(28) forward(33) turn_right(2)
+  markov : forward(92) turn_left(5) forward(33) turn_left(6) forward(10)
+  gru    : tilt_down(3) still(48) turn_left(16) still(14) forward(1)
+  gru    : tilt_up(7) still(10) turn_right(2) still(1) tilt_up(2)
+  gru    : turn_right(22) still(7) tilt_up(1) still(7) forward(7)
+
+clip 000570
+  prefix : turn_left(3) forward(11) turn_right(1) forward(1)
+  real   : turn_right(30) forward(17) turn_left(5) forward(5) turn_left(19)
+  markov : turn_right(69) forward(5) turn_right(38) forward(20) turn_right(26)
+  markov : turn_left(26) still(12) turn_right(2) forward(4) turn_right(9)
+  markov : turn_right(54) forward(15) still(11) turn_right(21) forward(16)
+  gru    : turn_right(29) forward(15) turn_right(20) forward(1) turn_right(3)
+  gru    : turn_right(1) forward(38) turn_right(9) forward(1) turn_right(5)
+  gru    : turn_right(1) still(3) turn_right(1) forward(9) turn_right(9)
+
+clip 000636
+  prefix : still(1) forward(3) still(8)
+  real   : forward(1) still(23) turn_right(14)
+  markov : forward(1) turn_right(18) still(5)
+  markov : turn_right(1) forward(19) up(4)
+  markov : up(5) still(40) forward(4)
+  gru    : forward(3) still(21) forward(6)
+  gru    : forward(3) still(1) forward(8)
+  gru    : forward(45) still(10) forward(16)
+
+clip 000904
+  prefix : turn_right(23)
+  real   : still(22) turn_right(2)
+  markov : still(1) turn_left(8)
+  markov : forward(43) left(14)
+  markov : backward(50) left(3)
+  gru    : forward(28) turn_left(23)
+  gru    : forward(25) still(4)
+  gru    : forward(16) turn_left(7)
+
+clip 001052
+  prefix : turn_left(16) still(15) forward(27)
+  real   : tilt_up(1) forward(1) turn_right(14)
+  markov : still(26) right(3) still(3)
+  markov : turn_left(12) forward(25) still(1)
+  markov : still(37) backward(92) turn_right(20)
+  gru    : turn_right(9) forward(1) tilt_up(1)
+  gru    : turn_right(7) forward(2) turn_right(1)
+  gru    : still(8) forward(2) turn_right(13)
+
+clip 001109
+  prefix : turn_right(25)
+  real   : forward(17) turn_left(50)
+  markov : forward(11) turn_right(1)
+  markov : forward(35) still(6)
+  markov : forward(55) turn_left(5)
+  gru    : left(12) forward(6)
+  gru    : forward(36) turn_left(14)
+  gru    : forward(4) turn_right(2)
+
+clip 001145
+  prefix : turn_right(3) backward(10) still(2) backward(17)
+  real   : turn_left(1) backward(12) still(4) turn_right(2) backward(5)
+  markov : still(6) forward(15) turn_right(5) forward(26) turn_right(21)
+  markov : left(24) forward(1) turn_left(3) forward(1) turn_right(1)
+  markov : turn_left(27) forward(7) turn_right(40) forward(35) turn_left(6)
+  gru    : still(2) turn_right(24) still(1) backward(1) still(1)
+  gru    : still(1) turn_right(30) still(3) backward(7) still(22)
+  gru    : left(14) backward(15) left(5) turn_left(7) backward(5)
+
+clip 001221
+  prefix : still(13) turn_left(7)
+  real   : tilt_down(24) still(9) turn_left(22)
+  markov : forward(8) still(2) forward(15)
+  markov : forward(48) turn_left(1) forward(1)
+  markov : forward(6) still(9) backward(3)
+  gru    : still(8) turn_left(10) still(5)
+  gru    : still(2) turn_left(1) still(1)
+  gru    : still(4) turn_left(18) forward(11)

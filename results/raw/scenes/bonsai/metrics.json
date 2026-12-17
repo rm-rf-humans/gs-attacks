@@ -1,0 +1,11 @@
+{
+  "scene": "bonsai",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 1221444,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 32.66814422607422,
+  "heldout_ssim": 0.9532222747802734,
+  "seconds": 1103.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

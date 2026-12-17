@@ -1,0 +1,11 @@
+{
+  "scene": "garden",
+  "source": "graphdeco 3DGS (472689c), 30k iterations",
+  "n_gaussians": 2996674,
+  "floats_per_gaussian": 59,
+  "heldout_psnr": 29.724699020385742,
+  "heldout_ssim": 0.9253013134002686,
+  "seconds": 1260.0,
+  "train_psnr": NaN,
+  "train_ssim": NaN
+}

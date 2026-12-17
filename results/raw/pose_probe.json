@@ -1,0 +1,1274 @@
+[
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.55796875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.54890625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.538125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.52015625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.5053125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.5078125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.4965625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.5015625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.5633928571428571
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.5535714285714286
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.54625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.5235714285714286
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5073214285714286
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.4907142857142857
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.58109375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.573125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.553125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.51921875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.51
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.50359375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.49796875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.509375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.5821428571428572
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.5801785714285714
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.5730357142857143
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.5585714285714286
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5151785714285714
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.49214285714285716
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.74265625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.68296875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.63671875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.57203125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.51921875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.52171875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.50375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.50765625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.7326388888888888
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.6639660493827161
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.597608024691358
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.5073302469135802
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.47646604938271603
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5077160493827161
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.5721875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.55359375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.53515625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.51015625
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.5078125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.50546875
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.4953125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.49078125
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.5673253676470589
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.55859375
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.5512408088235294
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.5294117647058824
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.49356617647058826
+  },
+  {
+    "decoder": "spread_spectrum",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5052849264705882
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.890625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.82890625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.70390625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.58515625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.56578125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.559375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.55921875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.55390625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.8892857142857142
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.8766071428571428
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8580357142857142
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.7598214285714285
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5980357142857143
+  },
+  {
+    "decoder": "cnn",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5214285714285715
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.901875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.8671875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.74359375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.59859375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.563125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.5540625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.56296875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.55125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9007142857142857
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.8996428571428572
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8851785714285715
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.8214285714285714
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.6348214285714285
+  },
+  {
+    "decoder": "cnn",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5501785714285714
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.9621875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.954375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.89546875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.72390625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.6134375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.58890625
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.56796875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.52296875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9637345679012346
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.9598765432098766
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.9216820987654321
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.6199845679012346
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.529320987654321
+  },
+  {
+    "decoder": "cnn",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.533179012345679
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.93171875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.89359375
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.781875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.62078125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.5628125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.54578125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.53078125
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.536875
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9301470588235294
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.9207261029411765
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8835018382352942
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.6978400735294118
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5346966911764706
+  },
+  {
+    "decoder": "cnn",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5553768382352942
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.941875
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.864375
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.75390625
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.6253125
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.56046875
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.545625
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.54484375
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.5371875
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9492857142857143
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.9355357142857142
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8883928571428571
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.7646428571428572
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5785714285714286
+  },
+  {
+    "decoder": "vit",
+    "scene": "lego",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5010714285714286
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.98328125
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.92859375
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.806875
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.64796875
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.57921875
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.54875
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.5621875
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.5359375
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9826785714285714
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.9757142857142858
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.94
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.8046428571428571
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.60125
+  },
+  {
+    "decoder": "vit",
+    "scene": "ship",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5082142857142857
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.9903125
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.9771875
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.91234375
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.76484375
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.6409375
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.5859375
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.5596875
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.54265625
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.9903549382716049
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.9787808641975309
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8923611111111112
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.6377314814814815
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.5208333333333334
+  },
+  {
+    "decoder": "vit",
+    "scene": "garden",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.5142746913580247
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.0,
+    "shift": 0.0,
+    "bit_acc": 0.90671875
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.25,
+    "shift": 0.0025,
+    "bit_acc": 0.8784375
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 0.5,
+    "shift": 0.005,
+    "bit_acc": 0.78859375
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 1.0,
+    "shift": 0.01,
+    "bit_acc": 0.63484375
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 2.0,
+    "shift": 0.015,
+    "bit_acc": 0.55890625
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 3.0,
+    "shift": 0.02,
+    "bit_acc": 0.52671875
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 6.0,
+    "shift": 0.03,
+    "bit_acc": 0.53421875
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pose",
+    "deg": 10.0,
+    "shift": 0.05,
+    "bit_acc": 0.53078125
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 0,
+    "bit_acc": 0.8779871323529411
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 1,
+    "bit_acc": 0.8635110294117647
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 2,
+    "bit_acc": 0.8177849264705882
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 4,
+    "bit_acc": 0.6711856617647058
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 8,
+    "bit_acc": 0.49011948529411764
+  },
+  {
+    "decoder": "vit",
+    "scene": "room",
+    "probe": "pixel",
+    "px": 16,
+    "bit_acc": 0.52734375
+  }
+]

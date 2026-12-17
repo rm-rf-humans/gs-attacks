@@ -1,0 +1,4 @@
+[paths] spread_spectrum/lego: frame BA 0.506 vs held-out 0.534; path detection 0.00; coverage 0.29 vs 0.29
+[paths] spread_spectrum/ship: frame BA 0.505 vs held-out 0.562; path detection 0.00; coverage 0.41 vs 0.46
+[paths] spread_spectrum/garden: frame BA 0.506 vs held-out 0.514; path detection 0.00; coverage 0.97 vs 0.97
+[paths] spread_spectrum/room: frame BA 0.500 vs held-out 0.498; path detection 0.00; coverage 0.97 vs 0.98

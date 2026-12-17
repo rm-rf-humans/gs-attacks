@@ -1,0 +1,1548 @@
+{
+  "fps": 10,
+  "duration_unit": "1/10 s steps",
+  "step_stats": "step_stats.json",
+  "note": "events/durations = real test prefix followed by a generated continuation; feed to glasssplat.camerapath.to_poses.events_to_poses",
+  "paths": [
+    {
+      "clip_id": "000095",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 6,
+      "events": [
+        "tilt_up",
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward",
+        "still",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right",
+        "still",
+        "turn_left"
+      ],
+      "durations": [
+        12,
+        21,
+        5,
+        6,
+        8,
+        8,
+        8,
+        97,
+        14,
+        8,
+        57,
+        4,
+        7
+      ]
+    },
+    {
+      "clip_id": "000095",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 6,
+      "events": [
+        "tilt_up",
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward",
+        "still",
+        "tilt_up",
+        "turn_right",
+        "tilt_down",
+        "turn_right",
+        "tilt_down",
+        "turn_right"
+      ],
+      "durations": [
+        12,
+        21,
+        5,
+        6,
+        8,
+        8,
+        2,
+        1,
+        3,
+        1,
+        1,
+        7,
+        31
+      ]
+    },
+    {
+      "clip_id": "000115",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "tilt_down",
+        "still",
+        "tilt_down",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        2,
+        11,
+        64,
+        1,
+        5,
+        46,
+        2,
+        47
+      ]
+    },
+    {
+      "clip_id": "000115",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "tilt_down",
+        "turn_left",
+        "tilt_down",
+        "turn_left",
+        "tilt_down"
+      ],
+      "durations": [
+        2,
+        11,
+        64,
+        1,
+        2,
+        5,
+        16,
+        2
+      ]
+    },
+    {
+      "clip_id": "000261",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "tilt_up",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        75,
+        3,
+        19,
+        4
+      ]
+    },
+    {
+      "clip_id": "000261",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "tilt_up",
+        "forward",
+        "tilt_up"
+      ],
+      "durations": [
+        75,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "clip_id": "000341",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        31,
+        24,
+        7,
+        78
+      ]
+    },
+    {
+      "clip_id": "000341",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        31,
+        24,
+        28,
+        28
+      ]
+    },
+    {
+      "clip_id": "000408",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "still",
+        "tilt_down",
+        "still",
+        "turn_right",
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        4,
+        6,
+        1,
+        10,
+        4,
+        39,
+        1,
+        41,
+        17
+      ]
+    },
+    {
+      "clip_id": "000408",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "still",
+        "tilt_down",
+        "still",
+        "tilt_down",
+        "still",
+        "turn_left",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        4,
+        6,
+        1,
+        10,
+        3,
+        48,
+        16,
+        14,
+        1
+      ]
+    },
+    {
+      "clip_id": "000570",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        3,
+        11,
+        1,
+        1,
+        69,
+        5,
+        38,
+        20,
+        26
+      ]
+    },
+    {
+      "clip_id": "000570",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        3,
+        11,
+        1,
+        1,
+        29,
+        15,
+        20,
+        1,
+        3
+      ]
+    },
+    {
+      "clip_id": "000636",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "still",
+        "forward",
+        "still",
+        "forward",
+        "turn_right",
+        "still"
+      ],
+      "durations": [
+        1,
+        3,
+        8,
+        1,
+        18,
+        5
+      ]
+    },
+    {
+      "clip_id": "000636",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "still",
+        "forward",
+        "still",
+        "forward",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        1,
+        3,
+        8,
+        3,
+        21,
+        6
+      ]
+    },
+    {
+      "clip_id": "000904",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "still",
+        "turn_left"
+      ],
+      "durations": [
+        23,
+        1,
+        8
+      ]
+    },
+    {
+      "clip_id": "000904",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        23,
+        28,
+        23
+      ]
+    },
+    {
+      "clip_id": "001052",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "turn_left",
+        "still",
+        "forward",
+        "still",
+        "right",
+        "still"
+      ],
+      "durations": [
+        16,
+        15,
+        27,
+        26,
+        3,
+        3
+      ]
+    },
+    {
+      "clip_id": "001052",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "turn_left",
+        "still",
+        "forward",
+        "turn_right",
+        "forward",
+        "tilt_up"
+      ],
+      "durations": [
+        16,
+        15,
+        27,
+        9,
+        1,
+        1
+      ]
+    },
+    {
+      "clip_id": "001109",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        25,
+        11,
+        1
+      ]
+    },
+    {
+      "clip_id": "001109",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "left",
+        "forward"
+      ],
+      "durations": [
+        25,
+        12,
+        6
+      ]
+    },
+    {
+      "clip_id": "001145",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "backward",
+        "still",
+        "backward",
+        "still",
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        3,
+        10,
+        2,
+        17,
+        6,
+        15,
+        5,
+        26,
+        21
+      ]
+    },
+    {
+      "clip_id": "001145",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 4,
+      "events": [
+        "turn_right",
+        "backward",
+        "still",
+        "backward",
+        "still",
+        "turn_right",
+        "still",
+        "backward",
+        "still"
+      ],
+      "durations": [
+        3,
+        10,
+        2,
+        17,
+        2,
+        24,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "clip_id": "001221",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "still",
+        "turn_left",
+        "forward",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        13,
+        7,
+        8,
+        2,
+        15
+      ]
+    },
+    {
+      "clip_id": "001221",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "still",
+        "turn_left",
+        "still",
+        "turn_left",
+        "still"
+      ],
+      "durations": [
+        13,
+        7,
+        8,
+        10,
+        5
+      ]
+    },
+    {
+      "clip_id": "001274",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "still"
+      ],
+      "durations": [
+        9,
+        40,
+        43
+      ]
+    },
+    {
+      "clip_id": "001274",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        9,
+        40,
+        2
+      ]
+    },
+    {
+      "clip_id": "001325",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "still",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        48,
+        1,
+        17,
+        6
+      ]
+    },
+    {
+      "clip_id": "001325",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "still",
+        "turn_left",
+        "still"
+      ],
+      "durations": [
+        48,
+        1,
+        32,
+        12
+      ]
+    },
+    {
+      "clip_id": "001407",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right",
+        "still",
+        "right"
+      ],
+      "durations": [
+        1,
+        1,
+        29,
+        2,
+        18
+      ]
+    },
+    {
+      "clip_id": "001407",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        1,
+        1,
+        2,
+        11,
+        36
+      ]
+    },
+    {
+      "clip_id": "001651",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "still",
+        "turn_left",
+        "still"
+      ],
+      "durations": [
+        33,
+        18,
+        43,
+        28,
+        5
+      ]
+    },
+    {
+      "clip_id": "001651",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "forward",
+        "left"
+      ],
+      "durations": [
+        33,
+        18,
+        3,
+        3,
+        5
+      ]
+    },
+    {
+      "clip_id": "001743",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "still"
+      ],
+      "durations": [
+        7,
+        56,
+        35
+      ]
+    },
+    {
+      "clip_id": "001743",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        7,
+        39,
+        12
+      ]
+    },
+    {
+      "clip_id": "001817",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_right",
+        "still"
+      ],
+      "durations": [
+        6,
+        45,
+        6
+      ]
+    },
+    {
+      "clip_id": "001817",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        6,
+        68,
+        4
+      ]
+    },
+    {
+      "clip_id": "001958",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        41,
+        6,
+        23
+      ]
+    },
+    {
+      "clip_id": "001958",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "still",
+        "turn_left"
+      ],
+      "durations": [
+        41,
+        9,
+        5
+      ]
+    },
+    {
+      "clip_id": "001966",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        23,
+        54,
+        17
+      ]
+    },
+    {
+      "clip_id": "001966",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        23,
+        31,
+        4
+      ]
+    },
+    {
+      "clip_id": "001996",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        11,
+        25,
+        37,
+        11
+      ]
+    },
+    {
+      "clip_id": "001996",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        11,
+        25,
+        1,
+        2
+      ]
+    },
+    {
+      "clip_id": "002131",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        16,
+        6,
+        7
+      ]
+    },
+    {
+      "clip_id": "002131",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        16,
+        1,
+        1
+      ]
+    },
+    {
+      "clip_id": "002276",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "still",
+        "turn_left"
+      ],
+      "durations": [
+        5,
+        3,
+        10
+      ]
+    },
+    {
+      "clip_id": "002276",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "still"
+      ],
+      "durations": [
+        5,
+        1,
+        3
+      ]
+    },
+    {
+      "clip_id": "002431",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "still",
+        "tilt_up",
+        "still"
+      ],
+      "durations": [
+        11,
+        2,
+        1
+      ]
+    },
+    {
+      "clip_id": "002431",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "still",
+        "up",
+        "still"
+      ],
+      "durations": [
+        11,
+        1,
+        8
+      ]
+    },
+    {
+      "clip_id": "002558",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "backward",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "clip_id": "002558",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "backward",
+        "turn_left",
+        "backward"
+      ],
+      "durations": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "clip_id": "002627",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_left",
+        "still",
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        18,
+        2,
+        2,
+        5,
+        52
+      ]
+    },
+    {
+      "clip_id": "002627",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_left",
+        "still",
+        "forward",
+        "still",
+        "left"
+      ],
+      "durations": [
+        18,
+        2,
+        27,
+        1,
+        1
+      ]
+    },
+    {
+      "clip_id": "002677",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "tilt_up"
+      ],
+      "durations": [
+        19,
+        62,
+        2
+      ]
+    },
+    {
+      "clip_id": "002677",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        19,
+        44,
+        30
+      ]
+    },
+    {
+      "clip_id": "002698",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "forward",
+        "turn_right",
+        "forward",
+        "turn_left",
+        "forward",
+        "right"
+      ],
+      "durations": [
+        9,
+        51,
+        3,
+        18,
+        1,
+        14
+      ]
+    },
+    {
+      "clip_id": "002698",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "forward",
+        "turn_right",
+        "forward",
+        "still",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        9,
+        51,
+        3,
+        2,
+        14,
+        8
+      ]
+    },
+    {
+      "clip_id": "002778",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right",
+        "still"
+      ],
+      "durations": [
+        29,
+        24,
+        21,
+        31
+      ]
+    },
+    {
+      "clip_id": "002778",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        29,
+        24,
+        3,
+        3
+      ]
+    },
+    {
+      "clip_id": "002915",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left",
+        "tilt_down"
+      ],
+      "durations": [
+        16,
+        8,
+        2,
+        7
+      ]
+    },
+    {
+      "clip_id": "002915",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        16,
+        8,
+        1,
+        47
+      ]
+    },
+    {
+      "clip_id": "003007",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        30,
+        3,
+        21,
+        7,
+        11
+      ]
+    },
+    {
+      "clip_id": "003007",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        30,
+        3,
+        23,
+        24,
+        15
+      ]
+    },
+    {
+      "clip_id": "003085",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        21,
+        13,
+        2
+      ]
+    },
+    {
+      "clip_id": "003085",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        21,
+        4,
+        4
+      ]
+    },
+    {
+      "clip_id": "003101",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "tilt_down",
+        "forward"
+      ],
+      "durations": [
+        12,
+        1,
+        64
+      ]
+    },
+    {
+      "clip_id": "003101",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        12,
+        37,
+        30
+      ]
+    },
+    {
+      "clip_id": "003125",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        9,
+        1,
+        3
+      ]
+    },
+    {
+      "clip_id": "003125",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        9,
+        27,
+        27
+      ]
+    },
+    {
+      "clip_id": "003162",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "right",
+        "tilt_down",
+        "forward"
+      ],
+      "durations": [
+        51,
+        14,
+        1,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "clip_id": "003162",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 3,
+      "events": [
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        51,
+        14,
+        1,
+        1,
+        1,
+        11,
+        10
+      ]
+    },
+    {
+      "clip_id": "003186",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        12,
+        18,
+        31
+      ]
+    },
+    {
+      "clip_id": "003186",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        12,
+        44,
+        26
+      ]
+    },
+    {
+      "clip_id": "003235",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        24,
+        57,
+        7
+      ]
+    },
+    {
+      "clip_id": "003235",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_left",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        24,
+        10,
+        59
+      ]
+    },
+    {
+      "clip_id": "003346",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        12,
+        27,
+        2,
+        7
+      ]
+    },
+    {
+      "clip_id": "003346",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right",
+        "forward"
+      ],
+      "durations": [
+        12,
+        27,
+        29,
+        19
+      ]
+    },
+    {
+      "clip_id": "003359",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_right",
+        "still",
+        "turn_left",
+        "forward"
+      ],
+      "durations": [
+        9,
+        10,
+        3,
+        23,
+        8
+      ]
+    },
+    {
+      "clip_id": "003359",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 2,
+      "events": [
+        "forward",
+        "turn_right",
+        "forward",
+        "still",
+        "forward"
+      ],
+      "durations": [
+        9,
+        10,
+        35,
+        4,
+        5
+      ]
+    },
+    {
+      "clip_id": "003387",
+      "model": "markov",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_left"
+      ],
+      "durations": [
+        27,
+        15,
+        40
+      ]
+    },
+    {
+      "clip_id": "003387",
+      "model": "gru",
+      "sample": 0,
+      "prefix_len": 1,
+      "events": [
+        "turn_right",
+        "forward",
+        "turn_right"
+      ],
+      "durations": [
+        27,
+        5,
+        1
+      ]
+    }
+  ]
+}

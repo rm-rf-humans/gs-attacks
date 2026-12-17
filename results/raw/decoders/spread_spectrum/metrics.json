@@ -1,0 +1,13 @@
+{
+  "decoder": "spread_spectrum",
+  "params": 1056,
+  "seconds": 32.666988134384155,
+  "clean_bce": 1.000000500029089e-06,
+  "clean_bit_acc": 1.0,
+  "clean_psnr": 31.26167869567871,
+  "clean_null_bit_acc": 0.5045166015625,
+  "distorted_bce": 1.5016663107738615,
+  "distorted_bit_acc": 0.74755859375,
+  "distorted_psnr": 23.58798599243164,
+  "distorted_null_bit_acc": 0.5045166015625
+}
