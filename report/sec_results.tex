@@ -1,6 +1,8 @@
 \section{Results}
 \label{sec:results}
 
+We first ask how well the marks can be read, then what breaks them, and finally which parts of the recipe matter.
+
 \subsection{Reading the mark from new cameras (Q1)}
 \label{sec:decoding}
 
@@ -27,9 +29,9 @@
 \label{fig:decoding}
 \end{figure*}
 
-\paragraph{The ViT is the best decoder, but only on objects} \cref{tab:main,fig:decoding} give the main comparison. On held-out views of lego and ship the ViT reads 77\% of the bits, the CNN 66\% and the spread-spectrum decoder 54\%. The order is the same for log loss and detection rate, and matches Stage~1, where the ViT also kept the most accuracy under distortions. The classical decoder is perfect on clean 2D crops, yet it cannot even be embedded well: on lego and ship it reads 55\% of the bits on the embedding views themselves. Its fixed high-detail patterns must appear at the same pixels from every direction, and one set of view-dependent colours cannot satisfy all directions at once.
+\cref{tab:main,fig:decoding} give the main comparison. The ViT is the best decoder, although only on objects: on held-out views of lego and ship it reads 77\% of the bits, against 66\% for the CNN and 54\% for spread spectrum. The order is the same for log loss and detection rate, and it matches Stage~1, where the ViT also kept the most accuracy under distortions. The classical decoder, although perfect on clean 2D crops, cannot even be embedded well, reading only 55\% of the bits on the embedding views of lego and ship. Its fixed high-detail patterns must appear at the same pixels from every direction, and one set of view-dependent colours cannot satisfy all directions at once.
 
-\paragraph{On real captures no mark generalises} On garden the ViT reads 99\% of the bits from embedding cameras and 53\% from held-out cameras. The CNN falls from 95\% to 52\%. All three decoders are at chance on held-out views of both captures, although the embedding itself succeeded. Reporting accuracy on embedding views only, or on objects only, would have hidden this.
+The picture changes completely on real captures, where no mark generalises. On garden the ViT reads 99\% of the bits from embedding cameras but 53\% from held-out cameras, and the CNN falls from 95\% to 52\%. All three decoders are at chance on held-out views of both captures, even though the embedding itself succeeded. An evaluation on embedding views only, or on objects only, would have hidden this.
 
 \begin{figure}[t]
 \centering
@@ -38,20 +40,20 @@
 \label{fig:tradeoff}
 \end{figure}
 
-\paragraph{More strength does not help} \cref{fig:tradeoff} shows the sweep that set $\lambda$. Spending 6\,dB more than our budget allows raises the ViT's held-out accuracy only from 0.67 to 0.68. Visibility is not what limits decoding from new cameras.
+One natural explanation is that the marks are simply too weak, but the sweep that set $\lambda$ (\cref{fig:tradeoff}) argues against it. Spending 6\,dB more than our budget allows raises the ViT's held-out accuracy only from 0.67 to 0.68, so visibility is not what limits decoding from new cameras.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{pose.pdf}
+\includegraphics[width=0.9\linewidth]{pose.pdf}
 \caption{Why marks do not generalise. We start from embedding cameras and apply a random rotation of up to the given angle together with a small shift (up to 1\% of the scene size at $1^\circ$). One degree removes most of the signal in every scene. Message 0, seed 0.}
 \label{fig:pose}
 \end{figure*}
 
-\paragraph{Marks are tied to exact pixels} \cref{fig:pose} moves embedding cameras slightly. At $0^\circ$ the ViT reads 91--99\% of the bits; at $1^\circ$ it reads 62--76\%, and beyond $3^\circ$ at most 59\%. A pure 2D shift of the rendered image does the same: on garden the ViT falls from 0.99 to 0.89 at 2 pixels and to 0.64 at 4 pixels. The decoders read a pattern at fixed pixel positions, and the optimisation builds that pattern separately for each embedding view. Objects survive better because 350 cameras surround them, so a held-out camera often has a close neighbour. Embedding from only 44 of them lowers the ViT on held-out lego views from 0.77 to 0.62. \cref{fig:cameras} shows this camera by camera. Embedding with small random pose changes or pixel shifts did not repair it (\cref{sec:ablations}).
+The cause lies instead in how precisely the marks depend on the viewpoint, as \cref{fig:pose} shows by moving embedding cameras slightly. At $0^\circ$ the ViT reads 91--99\% of the bits, at $1^\circ$ only 62--76\%, and beyond $3^\circ$ at most 59\%. A pure 2D shift of the rendered image has the same effect: on garden the ViT falls from 0.99 to 0.89 at 2 pixels and to 0.64 at 4 pixels. In other words, the decoders read a pattern at fixed pixel positions, and the optimisation builds that pattern separately for each embedding view. Objects fare better because 350 cameras surround them, so a held-out camera often has a close neighbour, and embedding from only 44 of those cameras lowers the ViT on held-out lego views from 0.77 to 0.62. \cref{fig:cameras} shows the same effect camera by camera. Embedding with small random pose changes or pixel shifts did not repair it (\cref{sec:ablations}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{cameras.pdf}
+\includegraphics[width=0.72\linewidth]{cameras.pdf}
 \caption{Every camera coloured by the share of bits the ViT reads from it, before and after the attack ($\lambda_a=30$). Held-out cameras have thicker lines; for lego one in three embedding cameras is drawn. On garden the held-out cameras are already red before any attack. Message 0, seed 0.}
 \label{fig:cameras}
 \end{figure*}
@@ -61,32 +63,31 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{pooling.pdf}
+\includegraphics[width=0.9\linewidth]{pooling.pdf}
 \caption{Detection rate when the bits of $n$ held-out views are decided by majority vote (message 0, seed 0). Pooling makes a weak signal certain, but it cannot create one: on the real captures and after the attack the rate stays at zero.}
 \label{fig:pooling}
 \end{figure*}
 
-A single ViT view proves ownership in 46\% of cases on objects. With 16 pooled views the rate exceeds 99\% for both messages (\cref{tab:main,fig:pooling}). The CNN depends on the message: message 0 is detected in 74--96\% of 16-view sets, message 1 in at most 5\%. The reason is bias. On \emph{unmarked} lego renders the CNN already agrees with message 0 in 54\% of the bits and with message 1 in only 44\%, so some bits lean one way whatever is embedded, and voting repeats such errors instead of averaging them out. On real captures it never helps.
-
+An owner is not restricted to one view, so we next ask whether pooling helps. A single ViT view proves ownership in 46\% of cases on objects, and with 16 pooled views the rate exceeds 99\% for both messages (\cref{tab:main,fig:pooling}). The CNN, however, depends on the message: message 0 is detected in 74--96\% of 16-view sets and message 1 in at most 5\%. The reason is bias. On \emph{unmarked} lego renders the CNN already agrees with message 0 in 54\% of the bits and with message 1 in only 44\%, so some bits lean one way whatever is embedded, and voting repeats such errors instead of averaging them out. On real captures, where single views carry no signal, pooling never helps.
 
 \subsection{Ordinary edits}
 \label{sec:edits}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{edits.pdf}
+\includegraphics[width=0.82\linewidth]{edits.pdf}
 \caption{Robustness to edits that ignore the decoder, on held-out views of lego and ship. Only cropping and dropping the view-dependent colour matter. Whiskers are one standard deviation over scenes, messages and seeds.}
 \label{fig:edits}
 \end{figure*}
 
-\cref{fig:edits} covers the edits used in earlier work. JPEG, noise, blur, resizing and brightness cost the ViT at most 4 points of bit accuracy. Deleting half of all Gaussians costs 3 points, while it lowers the PSNR against the photos to 27.6\,dB, so the picture breaks before the mark does. Two edits do hurt. Cropping moves every pixel and brings the ViT from 0.77 to 0.55. Dropping the view-dependent colour removes 45 of the 48 values that carry the message and gives 0.65. Judged by these edits alone, apart from cropping, the mark would look robust.
+Having established what the owner can read, we turn to what an adversary can destroy, starting with the edits used in earlier work (\cref{fig:edits}). JPEG, noise, blur, resizing and brightness cost the ViT at most 4 points of bit accuracy. Deleting half of all Gaussians costs only 3 points while lowering the PSNR against the photos to 27.6\,dB, so the picture breaks before the mark does. Two edits do hurt: cropping moves every pixel and brings the ViT from 0.77 to 0.55, and dropping the view-dependent colour removes 45 of the 48 values that carry the message, which gives 0.65. Judged by these edits alone, and apart from cropping, the mark would look robust.
 
 \subsection{White-box attack (Q2)}
 \label{sec:attack}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{qualitative.pdf}
+\includegraphics[width=0.72\linewidth]{qualitative.pdf}
 \caption{Held-out views of lego and garden, ViT decoder, $\lambda_a=30$. The numbers give PSNR against the clean render and the share of bits read from that single view. Marking and attacking are invisible without amplification, yet the lego view drops from 97\% to 50\% of the bits.}
 \label{fig:qualitative}
 \end{figure*}
@@ -107,9 +108,9 @@ A single ViT view proves ownership in 46\% of cases on objects. With 16 pooled v
 \end{tabular}
 \end{table*}
 
-\paragraph{Every detectable mark falls} Knowing the decoder changes everything (\cref{tab:attack,fig:qualitative}). All eight marks that could be detected, four per deep decoder, are removed at every penalty we tried. With $\lambda_a=30$ this costs 0.10--0.66\,dB, and held-out bit accuracy ends at 0.51--0.59. Compare this with deleting half of all Gaussians, which costs far more quality and leaves the ViT mark detectable. The better decoder is not the safer one: the ViT falls as easily as the CNN. Spread spectrum has no detectable marks, so it has nothing to lose.
+That impression does not survive an attacker who knows the decoder (\cref{tab:attack,fig:qualitative}). All eight marks that could be detected, four per deep decoder, are removed at every penalty we tried. With $\lambda_a=30$ this costs 0.10--0.66\,dB and leaves held-out bit accuracy at 0.51--0.59, whereas deleting half of all Gaussians costs far more quality and still leaves the ViT mark detectable. Nor is the better decoder the safer one, since the ViT falls as easily as the CNN. Spread spectrum has no detectable marks and therefore has nothing to lose.
 
-\paragraph{The attacker needs the cameras too} \cref{fig:budget} repeats the attack with fewer cameras. On the cameras it uses, it always succeeds (at most 53\% of the bits). Elsewhere the mark survives: after an attack from 64 of the 350 cameras the ViT still reads 68\% of the bits on lego and 73\% on ship, and 16 pooled views still detect the mark in at least 96\% of cases. Only the attack from all cameras removes it. The attack is tied to pixels just as the mark is. This is a weak defence, because an attacker who holds the scene can render as many views as needed.
+The attack does, however, depend on the cameras available to the attacker. \cref{fig:budget} repeats it with fewer of them. On the cameras it uses it always succeeds, leaving at most 53\% of the bits, but elsewhere the mark survives: after an attack from 64 of the 350 cameras the ViT still reads 68\% of the bits on lego and 73\% on ship, and 16 pooled views still detect the mark in at least 96\% of cases. Only the attack from all cameras removes it, which shows that the attack is tied to pixels just as the mark is. This offers the owner only a weak defence, because an attacker who holds the scene can render as many views as needed.
 
 \begin{figure}[t]
 \centering
@@ -118,26 +119,25 @@ A single ViT view proves ownership in 46\% of cases on objects. With 16 pooled v
 \label{fig:budget}
 \end{figure}
 
-\paragraph{The full attack transfers to new cameras} The attacker uses embedding cameras only, yet accuracy on held-out cameras is just as low (view gap $-0.03$). On lego, held-out accuracy for the attacker's message $m'$ rises to about 0.74 over the 1{,}000 steps while the owner's bits fade to 0.55. \cref{fig:bitmaps} shows the difference between the two kinds of failure: the attack flips the same chosen half of the bits in every view, while missing generalisation scatters errors over all bits.
+With all embedding cameras, the attack transfers to new ones: accuracy on held-out cameras is just as low as on the attacked views (view gap $-0.03$). On lego, held-out accuracy for the attacker's message $m'$ rises to about 0.74 over the 1{,}000 steps while the owner's bits fade to 0.55. \cref{fig:bitmaps} contrasts the two kinds of failure we have seen. The attack flips the same chosen half of the bits in every view, whereas missing generalisation scatters errors over all bits.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.82\linewidth]{bitmaps.pdf}
+\includegraphics[width=0.72\linewidth]{bitmaps.pdf}
 \caption{Error analysis by bit and view (ViT). Each row is a view and each column a bit; embedding views are above the line, held-out views below, with the share of correct bits underneath. (b,\,d) The attack rewrites 16 chosen bits. (c) On garden, new views fail at random positions without any attack.}
 \label{fig:bitmaps}
 \end{figure*}
-
 
 \subsection{Ablations}
 \label{sec:ablations}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.74\linewidth]{ablations.pdf}
+\includegraphics[width=0.66\linewidth]{ablations.pdf}
 \caption{One change at a time to the embedding recipe, ViT decoder, validation scenes, one run per bar. The dashed lines are chance (a) and our quality budget (b).}
 \label{fig:ablations}
 \end{figure*}
 
-\cref{fig:ablations} changes one part of the recipe at a time. \emph{Views per step} matter most: with one view instead of eight, hotdog falls from 0.77 to 0.64. \emph{Training all 59 parameters} gains 3 points on hotdog but costs 3.7\,dB there and breaks the quality budget, which supports writing into colour only. \emph{Removing the distortion layer} leaves clean decoding unchanged (0.79) and improves quality. On bonsai, a real capture, every variant stays at 0.53--0.55.
+To see which parts of the embedding recipe are responsible for these results, we change one at a time (\cref{fig:ablations}). The number of \emph{views per step} matters most, as using one view instead of eight drops hotdog from 0.77 to 0.64. \emph{Training all 59 parameters} gains 3 points on hotdog but costs 3.7\,dB there and breaks the quality budget, which supports writing into colour only. \emph{Removing the distortion layer}, on the other hand, leaves clean decoding unchanged (0.79) and improves quality. On bonsai, a real capture, every variant stays at 0.53--0.55.
 
-Two further runs on lego and garden aimed at the gap directly (one run each, ViT). Turning and slightly shifting each embedding camera, by up to $3^\circ$, at every step prevents the mark from forming at all: even embedding views give only 56--60\% of the bits. Shifting the render by up to 4 pixels keeps the mark on lego (0.77) but leaves garden at 0.55 on held-out views, at only 39.3\,dB.
+We also made two runs on lego and garden that target the generalisation gap directly (one run each, ViT). Turning and slightly shifting each embedding camera, by up to $3^\circ$, at every step prevents the mark from forming at all, with even embedding views giving only 56--60\% of the bits. Shifting the render by up to 4 pixels keeps the mark on lego (0.77) but leaves garden at 0.55 on held-out views, at only 39.3\,dB.

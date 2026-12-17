@@ -1,21 +1,17 @@
 \section{Error analysis}
 \label{sec:errors}
 
-\paragraph{Where decoding fails} Errors are not spread evenly. With the ViT, the worst held-out view of lego gives at most 44\% of the bits in every run, although the mean is 75\%. Accuracy drops with distance to the nearest embedding camera: for the ViT on lego and ship the correlation lies between $-0.29$ and $-0.63$. On garden and room there is no such trend ($-0.15$ to $0.29$), because accuracy is already at chance. Errors also depend on the message, as \cref{sec:pooling} shows for the CNN.
+Errors are not spread evenly across views. With the ViT, the worst held-out view of lego gives at most 44\% of the bits in every run, although the mean is 75\%. Accuracy drops with distance to the nearest embedding camera, with a correlation between $-0.29$ and $-0.63$ for the ViT on lego and ship. On garden and room there is no such trend ($-0.15$ to $0.29$), because accuracy is already at chance. Errors also depend on the message, as \cref{sec:pooling} shows for the CNN.
 
-\paragraph{Failed sanity checks} Of 126 automatic checks on the results, 94 pass. The other 32 are all the same check: a marked scene must beat the chance log loss $\ln 2$ on held-out views. It fails for the spread-spectrum decoder on all scenes and for both deep decoders on garden and room. We kept these runs and report them as they are, because they are the main negative finding.
+We also ran 126 automatic checks on the results, of which 94 pass. The other 32 are all the same check, which requires a marked scene to beat the chance log loss $\ln 2$ on held-out views. It fails for the spread-spectrum decoder on all scenes and for both deep decoders on garden and room. We kept these runs and report them as they are, because they are the main negative finding.
 
 \section{Limitations}
 \label{sec:limits}
 
-\paragraph{Scope} We test four scenes, two messages and two seeds, so the spread we report mixes scene, message and seed effects and is not a confidence interval. Messages have 32 bits only. The white-box study covers one message per scene.
-
-\paragraph{Embedding recipe} Every decoder is embedded with the same colour-only recipe. A method that ties the mark to the geometry or enforces agreement between views might survive where ours fails, so our negative results concern this family of methods and not 3D watermarking in general.
-
-\paragraph{Measurements} Attack cost is wall-clock time on shared GPUs and is approximate. The quality budget is set by PSNR, which misses some visible artefacts. The camera-path study uses 20 generated paths per scene, and its event labels ignore speed within a move.
+These findings should be read with their scope in mind. We test four scenes, two messages and two seeds, so the spread we report mixes scene, message and seed effects and is not a confidence interval. Messages have only 32 bits, and the white-box study covers one message per scene. Every decoder is also embedded with the same colour-only recipe. A method that ties the mark to the geometry or enforces agreement between views might survive where ours fails, so our negative results concern this family of methods and not 3D watermarking in general. As for measurements, attack cost is wall-clock time on shared GPUs and is approximate, and the quality budget is set by PSNR, which misses some visible artefacts. The camera-path study uses 20 generated paths per scene, and its event labels ignore speed within a move.
 
 \section{Conclusion}
 
-A neural decoder can read a message hidden in a 3D Gaussian scene, and a Vision Transformer does so better than a CNN or a classical detector. Our marks hold only close to the cameras used for embedding, however: they fail on real captures after one degree of motion and along generated paths. Anyone with the decoder and enough rendered views also removes every detectable mark at almost no visible cost. A watermark for 3D scenes should therefore be judged from cameras it has never seen and against an attacker who holds the decoder, and the decoder should stay secret.
+A neural decoder can read a message hidden in a 3D Gaussian scene, and a Vision Transformer does so better than a CNN or a classical detector. Our marks, however, hold only close to the cameras used for embedding: they fail on real captures after one degree of motion, and they largely fade along generated paths. Moreover, anyone with the decoder and enough rendered views can remove every detectable mark at almost no visible cost. A watermark for 3D scenes should therefore be judged from cameras it has never seen and against an attacker who holds the decoder, and that decoder should stay secret.
 
-\paragraph{Use of AI tools} We used an AI assistant (Claude) to search for benchmarks and to assist with the code. All numbers come from our own runs, and no pretrained model is used.
+We used an AI assistant (Claude) to search for benchmarks and to assist with the code. All numbers come from our own runs, and no pretrained model is used.
