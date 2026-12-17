@@ -22,6 +22,17 @@ experiments/fit_scenes.sh
 experiments/run_final.sh
 ```
 
+Then run the fewer-camera tests and draw the figures and tables:
+
+```bash
+.venv/bin/python experiments/extras.py --config configs/final.yaml --study density
+.venv/bin/python experiments/extras.py --config configs/final.yaml --study budget
+.venv/bin/python experiments/figures_render.py --config configs/final.yaml
+.venv/bin/python experiments/figures_analysis.py --config configs/final.yaml
+.venv/bin/python experiments/figures_charts.py
+.venv/bin/python experiments/report_numbers.py
+```
+
 To rebuild the report's charts and tables from the saved results, without a GPU:
 
 ```bash
