@@ -18,6 +18,8 @@ if [[ "$(uname -s)" == "Darwin" && "$(uname -m)" == "arm64" ]]; then
   fi
   $PY -m pip install -q -e third_party/mpsplat
 else
-  $PY -m pip install -q gsplat
+  $PY -m pip install -q ninja setuptools wheel
+  PATH=$PWD/.venv/bin:${CUDA_HOME:-/usr/local/cuda}/bin:$PATH $PY -m pip install -q --no-build-isolation \
+    git+https://github.com/nerfstudio-project/gsplat.git@v1.5.3
 fi
 $PY -m pytest -q tests

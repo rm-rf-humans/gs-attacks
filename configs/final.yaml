@@ -1,0 +1,15 @@
+_base_: paper.yaml
+
+out_root: outputs_final
+
+tune_lambda:
+  grid: [2, 4, 6, 8, 10, 15, 30, 60, 100, 200]
+
+eval:
+  null_poses: 25000
+  null_messages: 25
+
+experiments:
+  decoders: [spread_spectrum, cnn, vit]
+  messages: [0, 1]
+  seeds: [0, 1]
